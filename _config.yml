@@ -1,0 +1,7 @@
+# GitHub Pages 배포 설정
+# 아래 목록에 있는 파일과 폴더는 홈페이지 주소(jeonju-kccc.github.io)로 열리지 않는다.
+# 저장소(github.com)에는 그대로 남아 있다.
+exclude:
+  - docs/
+  - CLAUDE.md
+  - README.md
