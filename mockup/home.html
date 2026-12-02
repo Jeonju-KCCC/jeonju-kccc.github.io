@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>전주CCC | 캠퍼스와 회관의 소식</title>
+<meta name="theme-color" content="#111827">
+<meta name="description" content="전주CCC(한국대학생선교회 전주지구) 캠퍼스·회관 소식과 나사렛 순장 게시판. 전북대·전주대·우석대·예수대·전주교대 캠퍼스 사역의 현장을 전합니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --white:#ffffff;
+  --paper:#fafaf9;
+  --line:#e5e7eb;
+  --line-soft:#f0f0ef;
+  --ink:#111827;
+  --ink-2:#374151;
+  --muted:#6b7280;
+  --gold:#f59e0b;
+  --amber:#fbbf24;
+  --gold-wash:#fef3c7;
+  --radius-l:22px;
+  --radius-m:16px;
+  --wrap:1160px;
+  --shadow-sm:0 1px 2px rgba(17,24,39,.04);
+  --shadow-md:0 10px 30px -12px rgba(17,24,39,.14);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--white);
+  color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  word-break:keep-all;
+}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3,h4,p{margin:0}
+button,input{font:inherit;color:inherit}
+section[id],div[id]{scroll-margin-top:92px}
+::selection{background:#fde68a;color:#111827}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px;
+  border-radius:6px;
+}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+/* 본문 바로가기 — 키보드 Tab 을 누를 때만 보인다 */
+.skip-link{
+  position:absolute;left:16px;top:-60px;z-index:100;
+  background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;
+  font-size:14px;font-weight:700;
+}
+.skip-link:focus{top:12px}
+
+/* ── 상단 공지 띠 ───────────────────────────── */
+.topbar{background:var(--ink);color:#f3f4f6;font-size:13px}
+.topbar .wrap{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;min-height:44px;flex-wrap:wrap;
+}
+.topbar .notice{display:flex;align-items:center;gap:9px;letter-spacing:-.01em}
+.topbar .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--amber);
+  box-shadow:0 0 0 4px rgba(251,191,36,.18);flex:none;
+}
+.topbar .notice b{font-weight:600;color:#fff}
+.topbar .notice a{
+  color:var(--amber);font-weight:600;border-bottom:1px solid rgba(251,191,36,.45);
+  padding-bottom:1px;
+}
+.topbar .notice a:hover{border-bottom-color:var(--amber)}
+.topbar .micro{display:flex;gap:18px;color:#9ca3af}
+.topbar .micro a:hover{color:#fff}
+
+/* ── 헤더 ─────────────────────────────────── */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:32px;min-height:76px}
+.brand{display:flex;align-items:center;gap:11px;flex:none}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;flex:none;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--amber),var(--gold));
+  box-shadow:0 4px 12px -4px rgba(245,158,11,.6);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-text strong{font-size:18px;font-weight:800;letter-spacing:-.03em}
+.brand-text span{font-size:11.5px;color:var(--muted);letter-spacing:.02em;margin-top:2px}
+
+.nav-desktop{display:flex;gap:30px;margin-left:8px}
+.nav-desktop a{
+  position:relative;font-size:15px;font-weight:500;color:var(--ink-2);
+  padding:8px 0;transition:color .15s ease;
+}
+.nav-desktop a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:var(--gold);border-radius:2px;
+  transform:scaleX(0);transform-origin:left;transition:transform .2s ease;
+}
+.nav-desktop a:hover{color:var(--ink)}
+.nav-desktop a:hover::after{transform:scaleX(1)}
+.header-cta{display:flex;align-items:center;gap:10px;margin-left:auto}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid transparent;border-radius:999px;
+  padding:11px 20px;font-size:14.5px;font-weight:700;letter-spacing:-.01em;
+  cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+  white-space:nowrap;
+}
+.btn-gold{
+  background:var(--gold);color:var(--ink);
+  box-shadow:0 6px 18px -8px rgba(245,158,11,.85);
+}
+.btn-gold:hover{background:var(--amber);transform:translateY(-1px)}
+.btn-ghost{background:var(--white);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:#d1d5db;background:var(--paper)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:#1f2937;transform:translateY(-1px)}
+.btn-sm{padding:9px 16px;font-size:13.5px}
+
+.nav-mobile{display:none;margin-left:auto;position:relative}
+.nav-mobile summary{
+  list-style:none;cursor:pointer;display:grid;place-items:center;
+  width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;
+}
+.nav-mobile summary::-webkit-details-marker{display:none}
+.nav-mobile summary .bars{display:block;width:17px;height:11px;position:relative}
+.nav-mobile summary .bars::before,
+.nav-mobile summary .bars::after,
+.nav-mobile summary .bars span{
+  content:"";position:absolute;left:0;right:0;height:1.5px;background:var(--ink);border-radius:2px;
+}
+.nav-mobile summary .bars::before{top:0}
+.nav-mobile summary .bars span{top:4.75px}
+.nav-mobile summary .bars::after{bottom:0}
+.nav-mobile nav{
+  position:absolute;right:0;top:calc(100% + 10px);width:220px;
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  box-shadow:var(--shadow-md);padding:8px;display:grid;
+}
+.nav-mobile nav a{padding:11px 12px;border-radius:9px;font-size:14.5px;font-weight:500}
+.nav-mobile nav a:hover{background:var(--paper)}
+
+/* ── 공통 타이포 ────────────────────────────── */
+.eyebrow{
+  font-size:12.5px;font-weight:700;letter-spacing:.14em;
+  color:#b45309;text-transform:uppercase;
+}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.section-head h2{
+  text-wrap:balance;font-size:clamp(22px,2.6vw,29px);font-weight:800;
+  letter-spacing:-.035em;line-height:1.3;margin-top:10px;
+}
+.section-head p{color:var(--muted);font-size:15px;margin-top:10px;max-width:52ch;line-height:1.7}
+.link-arrow{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;
+  border-bottom:1px solid var(--line);padding-bottom:3px;
+}
+.link-arrow:hover{border-bottom-color:var(--gold);color:#b45309}
+.link-arrow svg{transition:transform .18s ease}
+.link-arrow:hover svg{transform:translateX(3px)}
+
+.tag{
+  display:inline-flex;align-items:center;height:25px;padding:0 10px;
+  border-radius:999px;font-size:12px;font-weight:650;letter-spacing:-.005em;
+  white-space:nowrap;
+}
+.t-campus{background:#fef3c7;color:#92400e}
+.t-hall{background:#e0f2fe;color:#075985}
+.t-naz{background:#ede9fe;color:#5b21b6}
+.t-pray{background:#ffe4e6;color:#9f1239}
+.t-event{background:#dcfce7;color:#166534}
+
+/* ── 히어로 ───────────────────────────────── */
+.hero{padding:52px 0 56px;border-bottom:1px solid var(--line)}
+.hero-grid{
+  display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);
+  gap:0;align-items:start;
+}
+
+.featured{display:block}
+.featured-media{
+  display:block;position:relative;border-radius:var(--radius-l);overflow:hidden;
+  border:1px solid var(--line);background:var(--paper);
+  aspect-ratio:16/7.4;
+}
+.featured-media svg{width:100%;height:100%}
+.featured-chip{
+  position:absolute;left:18px;top:18px;z-index:2;
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(6px);
+  border:1px solid rgba(17,24,39,.06);border-radius:999px;
+  padding:6px 13px;font-size:12px;font-weight:700;letter-spacing:-.01em;color:var(--ink);
+}
+.featured-chip .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none}
+.media-foot{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px 20px 15px;
+  background:linear-gradient(to top,rgba(253,246,230,.92),rgba(253,246,230,0));
+}
+.media-label{
+  white-space:nowrap;font-size:10.5px;font-weight:750;letter-spacing:.19em;
+  color:rgba(17,24,39,.52);text-transform:uppercase;
+}
+.media-dots{display:flex;gap:6px;align-items:center}
+.media-dots i{width:6px;height:6px;border-radius:50%;background:rgba(17,24,39,.16)}
+.media-dots i.on{background:var(--gold);width:18px;border-radius:3px}
+.featured-body{padding:24px 4px 0}
+.featured-meta{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px}
+.featured h2{
+  text-wrap:balance;font-size:clamp(26px,3.3vw,38px);font-weight:800;
+  letter-spacing:-.04em;line-height:1.28;margin-top:14px;
+}
+.featured h2 a:hover{color:#b45309}
+.featured .deck{
+  margin-top:14px;font-size:16.5px;line-height:1.78;color:var(--ink-2);max-width:60ch;
+}
+.featured .footer-row{margin-top:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+
+/* 최신 소식 리스트 */
+.latest{
+  border-left:1px solid var(--line);
+  padding-left:40px;margin-left:40px;min-height:100%;
+}
+.latest-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding-bottom:14px;
+}
+.latest-head h3{
+  font-size:13px;font-weight:800;letter-spacing:.16em;color:var(--ink);text-transform:uppercase;
+}
+.latest-head a{font-size:12.5px;color:var(--muted);font-weight:500}
+.latest-head a:hover{color:var(--ink)}
+.latest-list li{border-top:1px solid var(--line-soft)}
+.latest-list li:first-child{border-top:1px solid var(--line)}
+.latest-list a{display:block;padding:17px 0 18px}
+.latest-list .row{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted)}
+.latest-list h4{
+  margin-top:9px;font-size:15.5px;font-weight:650;line-height:1.5;
+  letter-spacing:-.02em;color:var(--ink);
+}
+.latest-list p{margin-top:6px;font-size:13.5px;line-height:1.65;color:var(--muted)}
+.latest-list a:hover h4{color:#b45309}
+
+/* ── 말씀 띠 ───────────────────────────────── */
+.verse-band{background:var(--paper);border-bottom:1px solid var(--line)}
+.verse-band .wrap{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;padding:44px 24px;text-align:center;
+}
+.verse-band .mark{
+  font-size:44px;line-height:.7;color:var(--amber);font-weight:800;
+  font-family:Georgia,"Times New Roman",serif;height:24px;
+}
+.verse-band p{
+  font-size:clamp(16px,1.9vw,19px);line-height:1.75;color:var(--ink-2);
+  letter-spacing:-.025em;max-width:58ch;font-weight:500;text-wrap:balance;
+}
+.verse-band cite{
+  display:block;margin-top:8px;font-style:normal;font-size:12.5px;
+  letter-spacing:.1em;color:var(--muted);font-weight:600;
+}
+
+/* ── 3단 카드 ─────────────────────────────── */
+.stories{padding:64px 0 68px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px}
+.card{
+  display:flex;flex-direction:column;
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius-l);
+  padding:26px 26px 24px;
+  box-shadow:var(--shadow-sm);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:#d8d8d6}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-top time{font-size:12.5px;color:var(--muted)}
+.card h3{
+  margin-top:16px;font-size:18.5px;font-weight:750;line-height:1.45;
+  letter-spacing:-.03em;
+}
+.card p{
+  margin-top:10px;font-size:14.5px;line-height:1.75;color:var(--muted);
+}
+.card .card-foot{
+  margin-top:auto;padding-top:20px;display:flex;align-items:center;gap:8px;
+  font-size:13.5px;font-weight:650;color:#b45309;
+}
+.card .card-foot svg{transition:transform .18s ease}
+.card:hover .card-foot svg{transform:translateX(3px)}
+.card.is-accent{
+  background:linear-gradient(160deg,#fffdf7,var(--white) 55%);
+  border-color:#fbe3b4;
+}
+.card-visual{
+  height:88px;margin:-26px -26px 20px;border-radius:var(--radius-l) var(--radius-l) 0 0;
+  border-bottom:1px solid var(--line);overflow:hidden;
+}
+.card-visual svg{width:100%;height:100%}
+
+/* ── 소통창구 ─────────────────────────────── */
+.connect{padding:0 0 72px}
+.connect-panel{
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:40px;align-items:center;
+  background:
+    radial-gradient(120% 140% at 100% 0%,rgba(251,191,36,.18),rgba(251,191,36,0) 58%),
+    var(--paper);
+  border:1px solid #fbe3b4;border-radius:26px;
+  padding:44px 44px;
+}
+.connect-copy .eyebrow{color:#b45309}
+.connect-copy h2{
+  font-size:clamp(23px,2.8vw,31px);font-weight:800;letter-spacing:-.035em;
+  line-height:1.33;margin-top:12px;
+}
+.connect-copy p{
+  margin-top:14px;color:var(--ink-2);font-size:15.5px;line-height:1.78;max-width:48ch;
+}
+.connect-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.subscribe{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius-l);
+  padding:24px;box-shadow:var(--shadow-sm);
+}
+.subscribe label{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+.subscribe .hint{margin-top:6px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.subscribe .field{display:flex;gap:8px;margin-top:14px}
+.subscribe input[type="email"]{
+  flex:1;min-width:0;border:1px solid var(--line);border-radius:999px;
+  background:var(--paper);padding:12px 16px;font-size:14px;
+}
+.subscribe input[type="email"]::placeholder{color:#9ca3af}
+.subscribe input[type="email"]:focus{background:#fff;border-color:#fcd34d}
+.subscribe .fine{margin-top:12px;font-size:11.5px;color:#9ca3af;line-height:1.6}
+.subscribe h3{font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+.subscribe .field .btn{flex:none}
+
+/* ── 푸터 ─────────────────────────────────── */
+.site-footer{border-top:1px solid var(--line);background:var(--white)}
+.footer-main{
+  display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,.7fr));
+  gap:40px;padding:48px 0 40px;
+}
+.footer-brand .brand{margin-bottom:16px}
+.footer-brand p{font-size:13.5px;line-height:1.85;color:var(--muted);max-width:38ch}
+.footer-col h4{
+  font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--ink);
+  text-transform:uppercase;margin-bottom:14px;
+}
+.footer-col li{margin-bottom:9px}
+.footer-col a{font-size:13.5px;color:var(--muted)}
+.footer-col a:hover{color:var(--ink)}
+.footer-bottom{
+  border-top:1px solid var(--line-soft);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:20px 0 28px;flex-wrap:wrap;
+}
+.footer-bottom p,.footer-bottom .legal{font-size:12px;color:#9ca3af;line-height:1.7}
+.footer-bottom .legal{display:flex;gap:16px}
+.footer-bottom .legal a:hover{color:var(--ink)}
+
+/* ── 반응형 ───────────────────────────────── */
+@media (max-width:1000px){
+  .hero-grid{grid-template-columns:1fr}
+  .latest{border-left:0;padding-left:0;margin-left:0;margin-top:36px;border-top:1px solid var(--line);padding-top:28px}
+  .cards{grid-template-columns:1fr 1fr}
+  .cards .card:nth-child(3){grid-column:1 / -1}
+  .cards .card:nth-child(3) .card p{max-width:70ch}
+  .connect-panel{grid-template-columns:1fr;padding:36px 30px;gap:28px}
+  .footer-main{grid-template-columns:1fr 1fr;gap:32px}
+}
+@media (max-width:860px){
+  .nav-desktop,.header-cta .btn{display:none}
+  .nav-mobile{display:block}
+  .header-cta{margin-left:0}
+  .header-inner{min-height:66px;gap:16px}
+}
+@media (max-width:680px){
+  .wrap{padding:0 18px}
+  .topbar .micro{display:none}
+  .topbar .wrap{min-height:40px;font-size:12px}
+  .hero{padding:34px 0 40px}
+  .featured h2{font-size:25px}
+  .featured .deck{font-size:15.5px}
+  .cards{grid-template-columns:1fr;gap:16px}
+  .stories{padding:48px 0 52px}
+  .verse-band .wrap{padding:32px 20px;gap:10px}
+  .verse-band .mark{display:none}
+  .connect{padding-bottom:52px}
+  .connect-panel{padding:30px 22px;border-radius:20px}
+  .subscribe{padding:20px}
+  .subscribe .field{flex-direction:column}
+  .subscribe .field .btn{width:100%}
+  .footer-main{grid-template-columns:1fr 1fr;gap:28px;padding:36px 0 28px}
+  .footer-brand{grid-column:1 / -1}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:10px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .card:hover{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<h1 class="sr-only">전주CCC — 캠퍼스와 회관의 소식</h1>
+
+<!-- 상단 공지 -->
+<div class="topbar">
+  <div class="wrap">
+    <p class="notice">
+      <span class="dot" aria-hidden="true"></span>
+      <b>2026 겨울 금식수련회</b> · 12월 28일(월)~30일(수)
+      <a href="#connect">등록·문의 바로가기</a>
+    </p>
+    <div class="micro">
+      <a href="#connect">나사렛 게시판</a>
+      <a href="#connect">기도 요청</a>
+      <a href="#latest">소식 모아보기</a>
+    </div>
+  </div>
+</div>
+
+<!-- 헤더 -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#" aria-label="전주CCC 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <path d="M12 3.2v6.1M12 14.7v6.1M3.2 12h6.1M14.7 12h6.1" stroke="#111827" stroke-width="2.1" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="2.4" fill="#111827"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>전주CCC</strong>
+        <span>JEONJU CAMPUS CRUSADE</span>
+      </span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="주요 메뉴">
+      <a href="#latest">캠퍼스 소식</a>
+      <a href="#stories">회관 소식</a>
+      <a href="#connect">나사렛 게시판</a>
+      <a href="#connect">기도·후원</a>
+    </nav>
+
+    <div class="header-cta">
+      <a class="btn btn-gold btn-sm" href="#connect">소식 받는 방법</a>
+    </div>
+
+    <details class="nav-mobile">
+      <summary aria-label="메뉴 열기">
+        <span class="bars" aria-hidden="true"><span></span></span>
+      </summary>
+      <nav aria-label="모바일 메뉴">
+        <a href="#latest">캠퍼스 소식</a>
+        <a href="#stories">회관 소식</a>
+        <a href="#connect">나사렛 게시판</a>
+        <a href="#connect">기도·후원</a>
+        <a href="#connect"><strong>소식 받는 방법</strong></a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 히어로 -->
+  <section class="hero" aria-labelledby="featured-title">
+    <div class="wrap hero-grid">
+
+      <article class="featured">
+        <a href="#latest" class="featured-media" aria-hidden="true" tabindex="-1">
+          <span class="featured-chip"><span class="dot"></span>이달의 소식</span>
+          <svg viewBox="0 0 720 334" preserveAspectRatio="xMidYMid slice" role="presentation">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0.35" y2="1">
+                <stop offset="0%" stop-color="#fffdf8"/>
+                <stop offset="48%" stop-color="#fdf6e6"/>
+                <stop offset="100%" stop-color="#f8e3ba"/>
+              </linearGradient>
+              <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity=".8"/>
+                <stop offset="52%" stop-color="#f59e0b" stop-opacity=".24"/>
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#111827" stop-opacity=".07"/>
+                <stop offset="100%" stop-color="#111827" stop-opacity=".015"/>
+              </linearGradient>
+              <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fdf6e6" stop-opacity="0"/>
+                <stop offset="100%" stop-color="#fdf6e6" stop-opacity=".85"/>
+              </linearGradient>
+              <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+                <circle cx="1.4" cy="1.4" r="1.1" fill="#111827" opacity=".1"/>
+              </pattern>
+            </defs>
+
+            <rect width="720" height="334" fill="url(#sky)"/>
+            <circle cx="556" cy="112" r="185" fill="url(#sun)"/>
+            <circle cx="556" cy="112" r="44" fill="#f59e0b" opacity=".42"/>
+
+            <g stroke="#f59e0b" stroke-width="1.1" opacity=".22" fill="none">
+              <path d="M0 244 Q 150 216 300 244 T 600 238 T 900 246"/>
+              <path d="M0 272 Q 150 244 300 272 T 600 266 T 900 274"/>
+              <path d="M0 300 Q 150 272 300 300 T 600 294 T 900 302"/>
+            </g>
+
+            <g fill="#111827" opacity=".09">
+              <rect x="86" y="196" width="52" height="82" rx="2"/>
+              <rect x="144" y="214" width="34" height="64" rx="2"/>
+              <rect x="184" y="204" width="64" height="74" rx="2"/>
+              <rect x="254" y="222" width="40" height="56" rx="2"/>
+              <rect x="470" y="208" width="46" height="70" rx="2"/>
+              <rect x="522" y="224" width="30" height="54" rx="2"/>
+              <rect x="558" y="214" width="38" height="64" rx="2"/>
+            </g>
+            <g fill="#f59e0b" opacity=".5">
+              <rect x="96" y="212" width="7" height="7" rx="1.5"/>
+              <rect x="110" y="212" width="7" height="7" rx="1.5"/>
+              <rect x="96" y="228" width="7" height="7" rx="1.5"/>
+              <rect x="196" y="220" width="7" height="7" rx="1.5"/>
+              <rect x="210" y="220" width="7" height="7" rx="1.5"/>
+              <rect x="480" y="224" width="6" height="6" rx="1.5"/>
+              <rect x="492" y="224" width="6" height="6" rx="1.5"/>
+            </g>
+
+            <path d="M0 334 L0 288 Q 120 258 250 286 T 520 282 Q 630 278 720 292 L720 334Z" fill="url(#hill)"/>
+            <g fill="#111827" opacity=".16">
+              <rect x="612" y="248" width="5" height="32" rx="2.5"/>
+              <circle cx="614.5" cy="243" r="10"/>
+              <rect x="646" y="256" width="4.5" height="24" rx="2.25"/>
+              <circle cx="648" cy="252" r="8"/>
+            </g>
+
+            <rect x="0" y="0" width="150" height="334" fill="url(#dots)" opacity=".6"/>
+            <rect x="0" y="250" width="720" height="84" fill="url(#fade)"/>
+          </svg>
+          <span class="media-foot">
+            <span class="media-label">2026 Autumn · Campus</span>
+            <span class="media-dots"><i class="on"></i><i></i><i></i></span>
+          </span>
+        </a>
+
+        <div class="featured-body">
+          <div class="featured-meta">
+            <span class="tag t-campus">캠퍼스</span>
+            <time datetime="2026-11-22">2026. 11. 22.</time>
+            <span aria-hidden="true">·</span>
+            <span>전주지구 캠퍼스팀</span>
+          </div>
+          <h2 id="featured-title">
+            <a href="#latest">순여행으로 다음 순장을 세웁니다</a>
+          </h2>
+          <p class="deck">
+            11월, 전북대와 우석대, 비전대·전주대 캠퍼스가 차례로 순여행을 떠났습니다.
+            순장들은 세족식과 편지로 예비순장들을 섬겼고, 예비순장들은 한 영혼을 세우는
+            순장의 삶을 다시 생각해 보는 시간을 가졌습니다.
+          </p>
+          <div class="footer-row">
+            <a class="link-arrow" href="#latest">
+              소식 읽기
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <span style="font-size:12.5px;color:#9ca3af">읽는 데 3분</span>
+          </div>
+        </div>
+      </article>
+
+      <section class="latest" id="latest" aria-labelledby="latest-title">
+        <div class="latest-head">
+          <h3 id="latest-title">최신 소식</h3>
+          <a href="#stories">전체 보기</a>
+        </div>
+        <ul class="latest-list">
+          <li>
+            <a href="#stories">
+              <div class="row"><span class="tag t-campus">캠퍼스</span><time datetime="2026-11-22">11. 22.</time></div>
+              <h4>전북대 성령폭발주간, 처음으로 붕어빵 전도에 나섭니다</h4>
+              <p>11월 23일부터 나흘간 총동원 아침 큐티와 전도를 함께 이어 갑니다.</p>
+            </a>
+          </li>
+          <li>
+            <a href="#stories">
+              <div class="row"><span class="tag t-campus">캠퍼스</span><time datetime="2026-11-22">11. 22.</time></div>
+              <h4>우석대, 매주 수요일 아침 캠퍼스 전도</h4>
+              <p>이번 학기부터 아침 모임을 마치고 등교하는 학생들에게 전도지를 나눕니다.</p>
+            </a>
+          </li>
+          <li>
+            <a href="#stories">
+              <div class="row"><span class="tag t-campus">캠퍼스</span><time datetime="2026-11-04">11. 4.</time></div>
+              <h4>전주대 전도축제, 학생들이 만든 슬롯머신 전도</h4>
+              <p>지역교회·선교단체와 함께한 부스에서 네 개의 심볼로 복음을 전했습니다.</p>
+            </a>
+          </li>
+          <li>
+            <a href="#connect">
+              <div class="row"><span class="tag t-pray">기도</span><time datetime="2026-11-22">11. 22.</time></div>
+              <h4>12월 기도제목 · 예비순장과 졸업반 순장을 위해</h4>
+              <p>예비순장들이 기쁨으로 순장의 삶을 결단하고, 임용 2차 시험을 준비하는 졸업반 순장들이 힘을 얻도록 기도해 주세요.</p>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+  </section>
+
+  <!-- 말씀 띠 -->
+  <section class="verse-band" aria-label="이달의 말씀">
+    <div class="wrap">
+      <span class="mark" aria-hidden="true">“</span>
+      <p>
+        우리가 그를 전파하여 각 사람을 권하여 모든 지혜로 각 사람을 가르침은
+        각 사람을 그리스도 안에서 완전한 자로 세우려 함이니
+        <cite>골로새서 1장 28절</cite>
+      </p>
+    </div>
+  </section>
+
+  <!-- 3단 카드 -->
+  <section class="stories" id="stories" aria-labelledby="stories-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Campus &amp; Center</p>
+          <h2 id="stories-title">캠퍼스 · 회관 이야기</h2>
+          <p>캠퍼스 현장의 소식과 회관의 일상, 흩어진 순장님을 잇는 자리를 한곳에 모았습니다.</p>
+        </div>
+        <a class="link-arrow" href="#latest">
+          소식 전체 보기
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="cards">
+
+        <article class="card">
+          <div class="card-visual" aria-hidden="true">
+            <svg viewBox="0 0 400 110" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="cv1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#fffbeb"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="110" fill="url(#cv1)"/>
+              <g stroke="#f59e0b" opacity=".32" fill="none" stroke-width="1.2">
+                <path d="M-20 92 Q 80 62 180 88 T 420 84"/>
+                <path d="M-20 112 Q 80 82 180 108 T 420 104"/>
+              </g>
+              <circle cx="316" cy="34" r="22" fill="#fbbf24" opacity=".45"/>
+            </svg>
+          </div>
+          <div class="card-top">
+            <span class="tag t-campus">캠퍼스</span>
+            <time datetime="2026-11-22">11. 22.</time>
+          </div>
+          <h3><a href="#latest">점심 한 끼로 여는 대화, 예수대 컵밥 사역</a></h3>
+          <p>점심 식사가 쉽지 않은 캠퍼스 사정을 생각해 컵밥을 나눴습니다. 한 끼를 건네며 학생들과 자연스럽게 이야기를 시작했습니다.</p>
+          <a class="card-foot" href="#latest">
+            더 읽기
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </article>
+
+        <article class="card is-accent">
+          <div class="card-visual" aria-hidden="true">
+            <svg viewBox="0 0 400 110" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="cv2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#dcfce7"/><stop offset="100%" stop-color="#f7fdf9"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="110" fill="url(#cv2)"/>
+              <g fill="#14532d" opacity=".18">
+                <rect x="46" y="46" width="58" height="64" rx="3"/>
+                <rect x="120" y="30" width="44" height="80" rx="3"/>
+                <rect x="182" y="54" width="66" height="56" rx="3"/>
+                <rect x="264" y="38" width="40" height="72" rx="3"/>
+              </g>
+              <g fill="#f59e0b" opacity=".55">
+                <rect x="58" y="60" width="10" height="10" rx="2"/>
+                <rect x="132" y="44" width="9" height="9" rx="2"/>
+                <rect x="196" y="68" width="10" height="10" rx="2"/>
+                <rect x="276" y="52" width="9" height="9" rx="2"/>
+              </g>
+            </svg>
+          </div>
+          <div class="card-top">
+            <span class="tag t-event">행사</span>
+            <time datetime="2026-11-22">11. 22.</time>
+          </div>
+          <h3><a href="#connect">12월, 파송채플부터 금식수련회까지</a></h3>
+          <p>12월 10일 파송채플, 21일부터 예수님생일카페, 28일부터 30일까지 겨울 금식수련회가 이어집니다. 함께 기도로 준비해 주세요.</p>
+          <a class="card-foot" href="#connect">
+            더 읽기
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="card-visual" aria-hidden="true">
+            <svg viewBox="0 0 400 110" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="cv3" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ede9fe"/><stop offset="100%" stop-color="#faf8ff"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="110" fill="url(#cv3)"/>
+              <g stroke="#5b21b6" opacity=".22" fill="none" stroke-width="1.4">
+                <circle cx="150" cy="55" r="17"/>
+                <circle cx="232" cy="42" r="12"/>
+                <circle cx="262" cy="80" r="9"/>
+                <path d="M167 55h53M167 58l62 22"/>
+              </g>
+              <circle cx="330" cy="28" r="26" fill="#fbbf24" opacity=".3"/>
+            </svg>
+          </div>
+          <div class="card-top">
+            <span class="tag t-naz">나사렛</span>
+            <time datetime="2026-11-16">11. 16.</time>
+          </div>
+          <h3><a href="#connect">교사가 된 순장들, 후배들 앞에 서다</a></h3>
+          <p>전주교대 캠퍼스 모임에서 현직 교사인 나사렛 순장님들이 강의자로 섬겼습니다. 교실에서 복음을 전하는 평생순장의 삶을 나눴습니다.</p>
+          <a class="card-foot" href="#connect">
+            더 읽기
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 소통창구 -->
+  <section class="connect" id="connect" aria-labelledby="connect-title">
+    <div class="wrap">
+      <div class="connect-panel">
+        <div class="connect-copy">
+          <p class="eyebrow">Nazareth Network</p>
+          <h2 id="connect-title">나사렛 소통창구</h2>
+          <p>
+            캠퍼스에서 함께 기도하고 순장으로 섬기던 시간이 끝나도, 소식은 이어집니다.
+            자유게시판에 근황을 남기시고, 새 소식과 기도제목도 이곳에서 확인해 주세요.
+          </p>
+          <div class="connect-actions">
+            <a class="btn btn-dark" href="#connect">자유게시판 들어가기</a>
+            <a class="btn btn-ghost" href="#connect">기도 요청 남기기</a>
+          </div>
+        </div>
+
+        <div class="subscribe">
+          <h3>소식 받는 방법</h3>
+          <p class="hint">새 소식은 이 홈페이지에 올리고, 링크는 카카오톡으로 함께 전해 드립니다.</p>
+          <div class="field">
+            <a class="btn btn-gold" href="#latest">소식 모아보기</a>
+          </div>
+          <p class="fine">이 홈페이지는 회원가입 없이 볼 수 있으며, 이름이나 연락처를 따로 받지 않습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 푸터 -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#" aria-label="전주CCC 홈">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3.2v6.1M12 14.7v6.1M3.2 12h6.1M14.7 12h6.1" stroke="#111827" stroke-width="2.1" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="2.4" fill="#111827"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>전주CCC</strong>
+            <span>JEONJU CAMPUS CRUSADE</span>
+          </span>
+        </a>
+        <p>
+          한국대학생선교회 전주지구 · 전주CCC복음센터<br>
+          (주소 자리 표시) 전주시 완산구 ○○로 00, 0층<br>
+          hello@jeonjuccc.com
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>소식</h4>
+        <ul>
+          <li><a href="#latest">캠퍼스 소식</a></li>
+          <li><a href="#stories">회관 소식</a></li>
+          <li><a href="#latest">지난 소식</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>나사렛</h4>
+        <ul>
+          <li><a href="#connect">자유게시판</a></li>
+          <li><a href="#connect">순장 모임</a></li>
+          <li><a href="#connect">소식 받는 방법</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>함께하기</h4>
+        <ul>
+          <li><a href="#connect">기도 요청</a></li>
+          <li><a href="#connect">후원 안내</a></li>
+          <li><a href="#connect">오시는 길</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 전주CCC. 사이트는 준비 중이며, 내용은 시안입니다.</p>
+      <div class="legal">
+        <a href="#connect">개인정보처리방침</a>
+        <a href="#connect">이용 안내</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

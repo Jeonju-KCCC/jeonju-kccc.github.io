@@ -45,9 +45,10 @@ Nov 27, 2026 · @Boaz
 
 | 화면 | 주소 | 누가 보나 | 주요 기능 |
 | --- | --- | --- | --- |
-| 홈 | / | 누구나 | 최신 소식 카드 6개, 게시판 바로가기 |
+| 홈 | / | 누구나 | 대표 소식 1, 최신 소식 4, 이야기 카드 3, 말씀 띠, 나사렛 소통창구 (디자인: mockup/home.html) |
 | 캠퍼스 소식 | /campus.html | 누구나 | 사진 카드 목록, 상세 보기(사진 넘기기, 유튜브 영상) |
-| 지구 소식 | /district.html | 누구나 | 캠퍼스 소식과 같은 구조 |
+| 회관 소식 | /center.html | 누구나 | 캠퍼스 소식과 같은 구조 (2026-12 지구 소식 화면을 대신함) |
+| 소식 모아보기 | /news.html | 누구나 | 캠퍼스·회관·나사렛·기도·행사 소식 전체 |
 | 나눔 게시판 | /board.html | 누구나 | 기도제목·안부 탭, 승인된 글 목록, '기도할게요' 버튼, 글쓰기(닉네임·소개·내용 + 사람 확인) |
 | 관리자 | /admin.html | 관리자(로그인) | 글 승인·삭제, 소식 작성(사진 업로드), 승인 대기 글 수 표시 |
 | 개인정보 처리방침 | /privacy.html | 누구나 | 저장하는 항목(닉네임·소개·글), 목적, 보관 기간, 삭제 요청 방법 |
@@ -81,7 +82,7 @@ Nov 27, 2026 · @Boaz
 | 테이블 | 용도 | 주요 컬럼 |
 | --- | --- | --- |
 | admins | 관리자 명단 | user\_id(관리자 로그인 계정), created\_at |
-| news | 캠퍼스·지구 소식 | id, category(campus·district), title, body, photos(사진 경로 배열), video\_url(유튜브 주소), event\_date, published, created\_by, created\_at |
+| news | 캠퍼스·회관·나사렛·기도·행사 소식 | id, category(campus·center·nazareth·prayer·event), title, body, photos(사진 경로 배열), video\_url(유튜브 주소), event\_date, published, created\_by, created\_at |
 | posts | 나눔 글 | id, nickname(20자), intro(40자, 예: 전북대 98), kind(prayer·greeting), body(2,000자), status(pending·approved·rejected), prayer\_count, created\_at, approved\_at |
 | rate\_limits | 반복 글쓰기 제한 기록 | ip\_hash(원래 IP가 아닌 해시), created\_at. 하루 지나면 삭제 |
 
@@ -97,7 +98,8 @@ create table public.admins (
 
 create table public.news (
   id bigint generated always as identity primary key,
-  category text not null check (category in ('campus','district')),
+  category text not null check (category in ('campus','center','nazareth','prayer','event')),
+  -- 2026-12: 처음에는 ('campus','district') 였고, supabase/sql/03_news_categories.sql 로 5가지로 늘렸다.
   title text not null check (char_length(title) <= 100),
   body text check (char_length(body) <= 5000),
   photos text[] not null default '{}',
@@ -347,7 +349,8 @@ Supabase 대시보드의 Security Advisor에서 경고가 0개인지도 확인�
 
 ```text
 /
-├─ index.html, campus.html, district.html      공개 소식 화면 (틀만)
+├─ index.html, campus.html, center.html, news.html   공개 소식 화면 (틀만)
+├─ mockup/home.html                             디자인 시안 (배포 제외)
 ├─ board.html                                   나눔 게시판
 ├─ admin.html, privacy.html                     관리자·개인정보 처리방침
 ├─ robots.txt                                   검색엔진 수집 거부
@@ -356,7 +359,7 @@ Supabase 대시보드의 Security Advisor에서 경고가 0개인지도 확인�
 │  ├─ config.js                 Supabase 주소, 공개 열쇠, Turnstile 사이트 키
 │  ├─ lib/supabase.js           Supabase 연결을 하나만 만듦
 │  ├─ models/                   창고: newsModel, postModel, photoModel, adminModel
-│  ├─ views/                    홀: newsView, boardView, adminView, common(머리말·안내)
+│  ├─ views/                    홀: newsView, boardView, adminView, common(공지 띠·머리말·푸터), art(그림)
 │  ├─ controllers/              주방: newsController, boardController, adminController
 │  └─ utils/                    사진 줄이기, 유튜브 주소 처리, 날짜 표시
 ├─ supabase/functions/submit-post/   글 접수 함수 (사람 확인·횟수 제한·저장)

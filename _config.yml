@@ -5,3 +5,5 @@ exclude:
   - docs/
   - CLAUDE.md
   - README.md
+  - mockup/
+  - supabase/

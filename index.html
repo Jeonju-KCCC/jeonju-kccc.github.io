@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#111827">
+  <title>전주CCC | 캠퍼스와 회관의 소식</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
+  <script type="module" src="js/controllers/newsController.js"></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <div id="site-topbar" class="topbar"></div>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <h1 class="sr-only">전주CCC — 캠퍼스와 회관의 소식</h1>
+
+    <!-- ③ 대표 소식 + 최신 소식 (Supabase 소식으로 채워진다) -->
+    <section class="hero" aria-labelledby="featured-title">
+      <div class="wrap hero-grid">
+        <div id="featured"></div>
+
+        <section class="latest" id="latest" aria-labelledby="latest-title">
+          <div class="latest-head">
+            <h2 id="latest-title">최신 소식</h2>
+            <a href="news.html">전체 보기</a>
+          </div>
+          <div id="latest-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ④ 말씀 띠 (바꾸려면 아래 글만 고친다) -->
+    <section class="verse-band" aria-label="이달의 말씀">
+      <div class="wrap">
+        <span class="mark" aria-hidden="true">“</span>
+        <p>
+          우리가 그를 전파하여 각 사람을 권하여 모든 지혜로 각 사람을 가르침은
+          각 사람을 그리스도 안에서 완전한 자로 세우려 함이니
+          <cite>골로새서 1장 28절</cite>
+        </p>
+      </div>
+    </section>
+
+    <!-- ⑤ 캠퍼스 · 회관 이야기 -->
+    <section class="stories" id="stories" aria-labelledby="stories-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Campus &amp; Center</p>
+            <h2 id="stories-title">캠퍼스 · 회관 이야기</h2>
+            <p>캠퍼스 현장의 소식과 회관의 일상, 흩어진 순장님을 잇는 자리를 한곳에 모았습니다.</p>
+          </div>
+          <a class="link-arrow" href="news.html">
+            소식 전체 보기
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h9M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+        <div id="story-cards"></div>
+      </div>
+    </section>
+
+    <!-- ⑥ 나사렛 소통창구 -->
+    <section class="connect" id="connect" aria-labelledby="connect-title">
+      <div class="wrap">
+        <div class="connect-panel">
+          <div class="connect-copy">
+            <p class="eyebrow">Nazareth Network</p>
+            <h2 id="connect-title">나사렛 소통창구</h2>
+            <p>
+              캠퍼스에서 함께 기도하고 순장으로 섬기던 시간이 끝나도, 소식은 이어집니다.
+              자유게시판에 근황을 남기시고, 새 소식과 기도제목도 이곳에서 확인해 주세요.
+            </p>
+            <div class="connect-actions">
+              <!-- 5단계(나눔 게시판)에서 board.html 링크로 바꾼다 -->
+              <span class="btn btn-dark is-soon" aria-disabled="true">자유게시판 들어가기 <span class="soon">준비 중</span></span>
+              <span class="btn btn-ghost is-soon" aria-disabled="true">기도 요청 남기기 <span class="soon">준비 중</span></span>
+            </div>
+          </div>
+
+          <div class="subscribe">
+            <h3>소식 받는 방법</h3>
+            <p class="hint">새 소식은 이 홈페이지에 올리고, 링크는 카카오톡으로 함께 전해 드립니다.</p>
+            <div class="field">
+              <a class="btn btn-gold" href="news.html">소식 모아보기</a>
+            </div>
+            <p class="fine">이 홈페이지는 회원가입 없이 볼 수 있으며, 이름이나 연락처를 따로 받지 않습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>
