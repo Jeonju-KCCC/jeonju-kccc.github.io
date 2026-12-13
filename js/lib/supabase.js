@@ -32,5 +32,13 @@ function createSupabaseClient() {
   return window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 }
 
+// 관리자 초대·비밀번호 재설정 메일의 링크로 들어왔는지 (supabase-js 가 주소를 지우기 전에 미리 읽어 둔다)
+//   주소 끝 예) #access_token=…&type=invite   또는   #error=access_denied&error_code=otp_expired
+function readAuthLink() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  return { type: params.get('type'), errorCode: params.get('error_code') };
+}
+
+export const authLink = readAuthLink();
 export const supabase = createSupabaseClient();
 export const isConfigured = supabase !== null;
