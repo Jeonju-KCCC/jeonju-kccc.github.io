@@ -3,7 +3,7 @@
 //
 // 소식을 누르면 주소가 #news-번호 로 바뀌고, 컨트롤러가 상세 화면을 연다.
 
-import { formatDot, formatShort, toIsoDate, seasonLabel } from '../utils/date.js';
+import { formatDot, formatShort, toIsoDate } from '../utils/date.js';
 import { getYoutubeId, getEmbedUrl } from '../utils/youtube.js';
 import { featuredArt, cardArt, arrowIcon } from './art.js';
 
@@ -80,7 +80,7 @@ export function showStatus(ids, kind) {
   }
 }
 
-// ───────── 홈: 대표 소식 ─────────
+// ───────── 홈: 대표 소식 (화면 가득한 사진 위에 제목) ─────────
 
 export function renderFeatured(item) {
   const box = container('featured');
@@ -91,13 +91,10 @@ export function renderFeatured(item) {
 
   const article = el('article', 'featured');
 
+  // 사진(또는 그림): 장식이므로 화면 읽기 프로그램에는 숨긴다
   const media = newsLink(item, 'featured-media');
   media.setAttribute('aria-hidden', 'true');
   media.tabIndex = -1;
-  const chip = el('span', 'featured-chip');
-  chip.append(el('span', 'dot'), '이달의 소식');
-  media.append(chip);
-
   if (item.photoUrls.length > 0) {
     const img = el('img');
     img.src = item.photoUrls[0];
@@ -109,36 +106,31 @@ export function renderFeatured(item) {
     media.append(featuredArt());
   }
 
-  const foot = el('span', 'media-foot');
-  foot.append(el('span', 'media-label', `${seasonLabel(itemDate(item))} · ${CATEGORY[item.category]?.english ?? ''}`));
-  const dotsCount = Math.min(item.photoUrls.length, 3);
-  if (dotsCount > 1) {
-    const dots = el('span', 'media-dots');
-    for (let i = 0; i < dotsCount; i += 1) dots.append(el('i', i === 0 ? 'on' : null));
-    foot.append(dots);
-  }
-  media.append(foot);
+  // 사진 위에 올라가는 글
+  const body = el('div', 'wrap featured-body');
+  const chip = el('span', 'featured-chip');
+  chip.append(el('span', 'dot'), '이달의 소식');
 
-  const body = el('div', 'featured-body');
-  const meta = el('div', 'featured-meta');
-  meta.append(tag(item.category), time(itemDate(item), formatDot));
   const heading = el('h2');
   heading.id = 'featured-title';
   heading.append(newsLink(item, null, item.title));
-  body.append(meta, heading);
-  if (item.body) body.append(el('p', 'deck clamp-3', item.body));
 
-  const row = el('div', 'footer-row');
-  const read = newsLink(item, 'link-arrow', '소식 읽기');
+  const meta = el('div', 'featured-meta');
+  meta.append(
+    tag(item.category),
+    time(itemDate(item), formatDot),
+    el('span', 'reading-time', readingTime(item.body)),
+  );
+
+  const read = newsLink(item, 'featured-read', '소식 읽기');
   read.append(arrowIcon());
-  row.append(read, el('span', 'reading-time', readingTime(item.body)));
-  body.append(row);
 
+  body.append(chip, heading, meta, read);
   article.append(media, body);
   box.replaceChildren(article);
 }
 
-// ───────── 홈: 최신 소식 목록 ─────────
+// ───────── 홈: 최신 소식 번호 목록 ─────────
 
 export function renderLatest(items) {
   const box = container('latest-list');
@@ -147,17 +139,18 @@ export function renderLatest(items) {
     return;
   }
 
-  const list = el('ul', 'latest-list');
-  for (const item of items) {
+  const list = el('ol', 'latest-list');
+  items.forEach((item, index) => {
     const li = el('li');
     const a = newsLink(item);
-    const row = el('div', 'row');
-    row.append(tag(item.category), time(itemDate(item), formatShort));
-    a.append(row, el('h3', null, item.title));
-    if (item.body) a.append(el('p', 'clamp-2', item.body));
+    const num = el('span', 'num', String(index + 1).padStart(2, '0'));
+    num.setAttribute('aria-hidden', 'true');
+    const text = el('span', 'text');
+    text.append(el('h3', null, item.title), tag(item.category));
+    a.append(num, text, time(itemDate(item), formatShort));
     li.append(a);
     list.append(li);
-  }
+  });
   box.replaceChildren(list);
 }
 

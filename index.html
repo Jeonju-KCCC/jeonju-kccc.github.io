@@ -20,30 +20,30 @@
   <main id="main">
     <h1 class="sr-only">전주CCC — 캠퍼스와 회관의 소식</h1>
 
-    <!-- ③ 대표 소식 + 최신 소식 (Supabase 소식으로 채워진다) -->
+    <!-- ③ 대표 소식: 화면 가득한 사진 위에 제목 (Supabase 소식으로 채워진다) -->
     <section class="hero" aria-labelledby="featured-title">
-      <div class="wrap hero-grid">
-        <div id="featured"></div>
+      <div id="featured"></div>
+    </section>
 
-        <section class="latest" id="latest" aria-labelledby="latest-title">
-          <div class="latest-head">
-            <h2 id="latest-title">최신 소식</h2>
-            <a href="news.html">전체 보기</a>
-          </div>
-          <div id="latest-list"></div>
-        </section>
+    <!-- 최신 소식: 번호 목록 -->
+    <section class="latest" id="latest" aria-labelledby="latest-title">
+      <div class="wrap">
+        <div class="latest-head">
+          <h2 id="latest-title">최신 소식</h2>
+          <a href="news.html">전체 보기</a>
+        </div>
+        <div id="latest-list"></div>
       </div>
     </section>
 
     <!-- ④ 말씀 띠 (바꾸려면 아래 글만 고친다) -->
     <section class="verse-band" aria-label="이달의 말씀">
       <div class="wrap">
-        <span class="mark" aria-hidden="true">“</span>
-        <p>
-          우리가 그를 전파하여 각 사람을 권하여 모든 지혜로 각 사람을 가르침은
-          각 사람을 그리스도 안에서 완전한 자로 세우려 함이니
+        <blockquote>
+          <p>“우리가 그를 전파하여 각 사람을 권하여 모든 지혜로 각 사람을 가르침은
+          각 사람을 그리스도 안에서 완전한 자로 세우려 함이니”</p>
           <cite>골로새서 1장 28절</cite>
-        </p>
+        </blockquote>
       </div>
     </section>
 

@@ -614,27 +614,26 @@ summary:focus-visible,
   line-clamp: 3;
 }
 
-/* ───────── ③ 히어로 ───────── */
+/* ───────── ③ 히어로: 화면 가득한 사진 위에 제목 (시안 B) ───────── */
 .hero {
-  padding: 52px 0 56px;
-  border-bottom: 1px solid var(--line);
+  background: var(--ink);
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
-  gap: 0;
-  align-items: start;
+.featured {
+  position: relative;
+  min-height: clamp(420px, 62vh, 600px);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
 }
 
 .featured-media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
   display: block;
-  position: relative;
-  border-radius: var(--radius-l);
-  overflow: hidden;
-  border: 1px solid var(--line);
   background: var(--paper);
-  aspect-ratio: 16 / 7.4;
 }
 
 .featured-media > svg,
@@ -647,117 +646,96 @@ summary:focus-visible,
   object-fit: cover;
 }
 
-.featured-chip {
+/* 글씨가 잘 읽히도록 사진 아래쪽을 어둡게 */
+.featured::after {
+  content: "";
   position: absolute;
-  left: 18px;
-  top: 18px;
-  z-index: 2;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgba(17, 24, 39, 0.88) 0%, rgba(17, 24, 39, 0.55) 38%, rgba(17, 24, 39, 0.08) 72%),
+    linear-gradient(to right, rgba(17, 24, 39, 0.35), rgba(17, 24, 39, 0) 60%);
+  pointer-events: none;
+}
+
+.featured-body {
+  width: 100%;
+  padding-top: 96px;
+  padding-bottom: 44px;
+  color: var(--white);
+}
+
+.featured-chip {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   white-space: nowrap;
-  background: rgba(255, 255, 255, 0.9);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(17, 24, 39, 0.06);
-  border-radius: 999px;
-  padding: 6px 13px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  background: var(--amber);
   color: var(--ink);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: -0.01em;
 }
 
 .featured-chip .dot {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--ink);
   flex: none;
 }
 
-.media-foot {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 16px 20px 15px;
-  background: linear-gradient(to top, rgba(253, 246, 230, 0.92), rgba(253, 246, 230, 0));
+.featured h2 {
+  margin-top: 18px;
+  max-width: 18em;
+  text-wrap: balance;
+  font-size: clamp(30px, 4.6vw, 54px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.25);
 }
 
-.media-label {
-  white-space: nowrap;
-  font-size: 10.5px;
-  font-weight: 750;
-  letter-spacing: 0.19em;
-  color: rgba(17, 24, 39, 0.52);
-  text-transform: uppercase;
+.featured h2 a {
+  color: var(--white);
 }
 
-.media-dots {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-
-.media-dots i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(17, 24, 39, 0.16);
-}
-
-.media-dots i.on {
-  background: var(--gold);
-  width: 18px;
-  border-radius: 3px;
-}
-
-.featured-body {
-  padding: 24px 4px 0;
+.featured h2 a:hover {
+  color: var(--amber);
 }
 
 .featured-meta {
+  margin-top: 18px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.82);
 }
 
-.featured h2 {
-  text-wrap: balance;
-  font-size: clamp(26px, 3.3vw, 38px);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.28;
-  margin-top: 14px;
+.featured-meta .reading-time {
+  color: rgba(255, 255, 255, 0.66);
 }
 
-.featured h2 a:hover {
-  color: var(--gold-text);
-}
-
-.featured .deck {
-  margin-top: 14px;
-  font-size: 16.5px;
-  line-height: 1.78;
-  color: var(--ink-2);
-  max-width: 60ch;
-}
-
-.featured .footer-row {
-  margin-top: 20px;
-  display: flex;
+.featured-read {
+  margin-top: 22px;
+  display: inline-flex;
   align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
+  gap: 8px;
+  padding: 11px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.featured-read:hover {
+  background: var(--white);
+  color: var(--ink);
 }
 
 .reading-time {
@@ -765,12 +743,22 @@ summary:focus-visible,
   color: var(--faint);
 }
 
-/* 최신 소식 리스트 */
+/* 불러오는 중·오류 안내가 어두운 칸 위에서도 보이게 */
+.hero .status-message {
+  margin: 0 auto;
+  max-width: var(--wrap);
+  min-height: 320px;
+  display: grid;
+  place-content: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ───────── 최신 소식: 번호 목록 (시안 B) ───────── */
 .latest {
-  border-left: 1px solid var(--line);
-  padding-left: 40px;
-  margin-left: 40px;
-  min-height: 100%;
+  padding: 48px 0 52px;
 }
 
 .latest-head {
@@ -778,111 +766,124 @@ summary:focus-visible,
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  padding-bottom: 14px;
+  padding-bottom: 12px;
 }
 
 .latest-head h2 {
-  font-size: 13px;
+  font-size: 22px;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: -0.03em;
   color: var(--ink);
-  text-transform: uppercase;
 }
 
 .latest-head a {
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--muted);
-  font-weight: 500;
+  font-weight: 550;
 }
 
 .latest-head a:hover {
   color: var(--ink);
 }
 
-.latest-list li {
-  border-top: 1px solid var(--line-soft);
+.latest-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.latest-list li:first-child {
+.latest-list li {
   border-top: 1px solid var(--line);
 }
 
-.latest-list a {
-  display: block;
-  padding: 17px 0 18px;
+.latest-list li:last-child {
+  border-bottom: 1px solid var(--line);
 }
 
-.latest-list .row {
+.latest-list a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 0;
+}
+
+.latest-list .num {
+  font-size: 15px;
+  font-weight: 750;
+  color: var(--gold-text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.latest-list .text {
   display: flex;
   align-items: center;
-  gap: 9px;
-  font-size: 12px;
-  color: var(--muted);
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-width: 0;
 }
 
 .latest-list h3 {
-  margin-top: 9px;
-  font-size: 15.5px;
+  font-size: 17px;
   font-weight: 650;
   line-height: 1.5;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--ink);
 }
 
-.latest-list p {
-  margin-top: 6px;
-  font-size: 13.5px;
-  line-height: 1.65;
+.latest-list time {
+  font-size: 14px;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .latest-list a:hover h3 {
   color: var(--gold-text);
 }
 
-/* ───────── ④ 말씀 띠 ───────── */
+/* ───────── ④ 말씀 띠: 짙은 남색 위 금색 글씨 (시안 B) ───────── */
 .verse-band {
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
+  background: var(--ink);
 }
 
 .verse-band .wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 44px 24px;
-  text-align: center;
+  padding-top: 64px;
+  padding-bottom: 64px;
 }
 
-.verse-band .mark {
-  font-size: 44px;
-  line-height: 0.7;
-  color: var(--amber);
-  font-weight: 800;
-  font-family: Georgia, "Times New Roman", serif;
-  height: 24px;
+.verse-band blockquote {
+  max-width: 34em;
 }
 
 .verse-band p {
-  font-size: clamp(16px, 1.9vw, 19px);
-  line-height: 1.75;
-  color: var(--ink-2);
-  letter-spacing: -0.025em;
-  max-width: 58ch;
-  font-weight: 500;
+  font-size: clamp(21px, 2.6vw, 30px);
+  line-height: 1.6;
+  letter-spacing: -0.035em;
+  font-weight: 650;
+  color: #f2c879;
   text-wrap: balance;
 }
 
 .verse-band cite {
-  display: block;
-  margin-top: 8px;
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-style: normal;
-  font-size: 12.5px;
-  letter-spacing: 0.1em;
-  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.72);
   font-weight: 600;
+}
+
+.verse-band cite::before,
+.verse-band cite::after {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: rgba(242, 200, 121, 0.6);
 }
 
 /* ───────── ⑤ 이야기 카드 ───────── */
@@ -1341,19 +1342,6 @@ summary:focus-visible,
 }
 
 @media (max-width: 1000px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .latest {
-    border-left: 0;
-    padding-left: 0;
-    margin-left: 0;
-    margin-top: 36px;
-    border-top: 1px solid var(--line);
-    padding-top: 28px;
-  }
-
   .cards {
     grid-template-columns: 1fr 1fr;
   }
@@ -1413,33 +1401,36 @@ summary:focus-visible,
     font-size: 13px;
   }
 
-  .hero {
-    padding: 34px 0 40px;
+  .featured {
+    min-height: 440px;
+  }
+
+  .featured-body {
+    padding-top: 80px;
+    padding-bottom: 32px;
   }
 
   .featured h2 {
-    font-size: 25px;
+    font-size: 30px;
   }
 
-  .featured .deck {
-    font-size: 17px;
-  }
-
-  .featured-meta,
   .detail-meta {
     font-size: 14px;
   }
 
-  .latest-list .row,
   .card-top time {
     font-size: 14px;
   }
 
-  .latest-list h3 {
-    font-size: 17px;
+  .latest {
+    padding: 36px 0 40px;
   }
 
-  .latest-list p,
+  .latest-list a {
+    gap: 14px;
+    padding: 18px 0;
+  }
+
   .card p,
   .section-head p,
   .page-head p,
@@ -1480,12 +1471,8 @@ summary:focus-visible,
   }
 
   .verse-band .wrap {
-    padding: 32px 20px;
-    gap: 10px;
-  }
-
-  .verse-band .mark {
-    display: none;
+    padding-top: 44px;
+    padding-bottom: 44px;
   }
 
   .connect {
