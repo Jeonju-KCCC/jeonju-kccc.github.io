@@ -13,7 +13,15 @@ export const CATEGORY = {
   nazareth: { label: '나사렛', english: 'Nazareth' },
   prayer: { label: '기도', english: 'Prayer' },
   event: { label: '행사', english: 'Event' },
+  letter: { label: '편지', english: 'Letter' },
 };
+
+// 편지 본문에서 쓰는 표시
+//   ## 소제목      → 소제목
+//   [사진2]        → 그 자리에 2번째 사진
+const PHOTO_MARK = /^\[사진(\d{1,2})\]$/;
+const HEADING_MARK = '## ';
+const PROFILE_IMAGE = 'images/director.jpg';
 
 // ───────── 작은 도우미 ─────────
 
@@ -52,6 +60,17 @@ function itemDate(item) {
 function readingTime(body) {
   const minutes = Math.max(1, Math.round((body?.length ?? 0) / 500));
   return `읽는 데 ${minutes}분`;
+}
+
+// 목록·미리보기에 쓸 글: 사진 표시는 빼고 소제목 표시(##)는 지운다
+function plainText(body) {
+  return (body ?? '')
+    .split('\n')
+    .filter((line) => !PHOTO_MARK.test(line.trim()))
+    .map((line) => (line.startsWith(HEADING_MARK) ? line.slice(HEADING_MARK.length) : line))
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 }
 
 function container(id) {
@@ -181,7 +200,7 @@ function card(item, { withPhoto = false, accent = false } = {}) {
   heading.append(newsLink(item, null, item.title));
 
   article.append(visual, top, heading);
-  if (item.body) article.append(el('p', 'clamp-3', item.body));
+  if (item.body) article.append(el('p', 'clamp-3', plainText(item.body)));
 
   const more = newsLink(item, 'card-foot', getYoutubeId(item.video_url) ? '영상과 함께 보기' : '더 읽기');
   more.append(arrowIcon(13));
@@ -290,6 +309,108 @@ function buildVideo(videoId, title) {
   return frame;
 }
 
+// ───────── 편지: 글 사이에 사진 넣기 ─────────
+
+function usesInlinePhotos(item) {
+  return (item.body ?? '').split('\n').some((line) => PHOTO_MARK.test(line.trim()));
+}
+
+function letterByline() {
+  const box = el('div', 'letter-byline');
+  const img = el('img');
+  img.src = PROFILE_IMAGE;
+  img.alt = '';
+  img.width = 56;
+  img.height = 68;
+  box.append(img, el('span', null, '전주CCC 책임간사'));
+  return box;
+}
+
+function inlinePhoto(url, alt) {
+  const figure = el('figure', 'detail-photo');
+  const img = el('img');
+  img.src = url;
+  img.alt = alt;
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  figure.append(img);
+  return figure;
+}
+
+// 본문을 줄 단위로 읽어 문단·소제목·사진으로 나눈다. 모든 글은 textContent 로만 넣는다.
+function buildRichBody(item) {
+  const box = el('div', 'detail-body rich-body');
+  const used = new Set();
+  let lines = [];
+
+  const flush = () => {
+    if (lines.length > 0) box.append(el('p', null, lines.join('\n')));
+    lines = [];
+  };
+
+  for (const raw of (item.body ?? '').split('\n')) {
+    const line = raw.trim();
+    const photo = line.match(PHOTO_MARK);
+    if (photo) {
+      flush();
+      const index = Number(photo[1]) - 1;
+      const url = item.photoUrls[index];
+      if (url && !used.has(index)) {
+        used.add(index);
+        box.append(inlinePhoto(url, `${item.title} 사진 ${index + 1}`));
+      }
+    } else if (raw.startsWith(HEADING_MARK)) {
+      flush();
+      box.append(el('h3', null, raw.slice(HEADING_MARK.length).trim()));
+    } else if (line === '') {
+      flush();
+    } else {
+      lines.push(line);
+    }
+  }
+  flush();
+
+  // 본문에 자리를 정하지 않은 사진은 맨 끝에 붙인다
+  item.photoUrls.forEach((url, index) => {
+    if (!used.has(index)) box.append(inlinePhoto(url, `${item.title} 사진 ${index + 1}`));
+  });
+  return box;
+}
+
+// ───────── 홈: 책임간사 편지 ─────────
+
+export function renderLetter(item) {
+  const section = container('letter');
+  const box = container('letter-card');
+  if (!section || !box) return;
+  if (!item) {
+    section.hidden = true;
+    return;
+  }
+
+  const article = el('article', 'letter-card');
+  const img = el('img', 'letter-photo');
+  img.src = PROFILE_IMAGE;
+  img.alt = '';
+  img.width = 96;
+  img.height = 117;
+  img.loading = 'lazy';
+
+  const text = el('div', 'letter-text');
+  const top = el('div', 'card-top');
+  top.append(tag(item.category), time(itemDate(item), formatDot));
+  const heading = el('h3');
+  heading.append(newsLink(item, null, item.title));
+  const first = plainText(item.body).split('\n\n').slice(0, 2).join(' ').replace(/\n/g, ' ');
+  const read = newsLink(item, 'letter-read', '편지 읽기');
+  read.append(arrowIcon());
+  text.append(top, heading, el('p', 'clamp-3', first), read);
+
+  article.append(img, text);
+  box.replaceChildren(article);
+  section.hidden = false;
+}
+
 export function openDetail(item, { onClose } = {}) {
   const box = ensureDialog();
 
@@ -300,7 +421,8 @@ export function openDetail(item, { onClose } = {}) {
   bar.append(closeButton);
 
   const content = el('article');
-  if (item.photoUrls.length > 0) content.append(buildSlider(item.photoUrls, item.title));
+  const inline = usesInlinePhotos(item);
+  if (item.photoUrls.length > 0 && !inline) content.append(buildSlider(item.photoUrls, item.title));
 
   const text = el('div', 'detail-text');
   const meta = el('div', 'detail-meta');
@@ -308,7 +430,9 @@ export function openDetail(item, { onClose } = {}) {
   const heading = el('h2', 'detail-title', item.title);
   heading.id = 'detail-title';
   text.append(meta, heading);
-  if (item.body) text.append(el('p', 'detail-body', item.body));
+  if (item.category === 'letter') text.append(letterByline());
+  if (inline) text.append(buildRichBody(item));
+  else if (item.body) text.append(el('p', 'detail-body', item.body));
   content.append(text);
 
   const videoId = getYoutubeId(item.video_url);

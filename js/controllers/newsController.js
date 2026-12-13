@@ -2,7 +2,7 @@
 // 화면 요소를 직접 만들지 않는다.
 //
 // 각 HTML의 <body data-page="…"> 값으로 화면을 구분한다.
-//   home   : 대표 소식 1 + 최신 소식 4 + 이야기 카드 3 (최신순으로 8개를 나눠 쓴다)
+//   home   : 대표 소식 1 + 최신 소식 4 + 이야기 카드 3 (편지를 뺀 최신 8개) + 책임간사 편지 1
 //   campus : 캠퍼스 소식 전체
 //   center : 회관 소식 전체
 //   news   : 모든 소식
@@ -83,8 +83,13 @@ function remember(items) {
 async function loadHome() {
   newsView.showStatus(HOME_SLOTS, 'loading');
   try {
-    const items = await listNews({ limit: 8 });
+    const [items, letters] = await Promise.all([
+      listNews({ excludeCategory: 'letter', limit: 8 }),
+      listNews({ category: 'letter', limit: 1 }),
+    ]);
     remember(items);
+    remember(letters);
+    newsView.renderLetter(letters[0] ?? null);
     if (items.length === 0) {
       newsView.showStatus(HOME_SLOTS, 'empty');
       return;

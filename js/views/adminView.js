@@ -410,7 +410,7 @@ export function showEditor({ item, photoUrl, onSave, onCancel }) {
       field('종류', category),
       field('제목', title, '100자까지'),
       field('날짜', date, '행사가 있었던 날. 비워 두면 올린 날로 보입니다.'),
-      field('내용', body, '5000자까지. 줄바꿈은 그대로 보입니다.'),
+      field('내용', body, '5000자까지. 줄바꿈은 그대로 보입니다. 줄 맨 앞에 "## "를 쓰면 소제목, 한 줄에 [사진2]처럼 쓰면 그 자리에 2번째 사진이 들어갑니다.'),
       photoField,
       field('유튜브 주소 (선택)', video, '학생 얼굴이 많거나 선교 관련 영상은 유튜브에서 "일부 공개"로 올려 주세요.'),
       publishWrap,

@@ -19,8 +19,9 @@ function withPhotoUrls(item) {
   };
 }
 
-// 공개된 소식 목록 (최신순). category: 'campus' | 'district' | 없으면 전체
-export async function listNews({ category, limit = 30 } = {}) {
+// 공개된 소식 목록 (최신순). category: 'campus' | 'letter' … | 없으면 전체
+// excludeCategory: 이 종류는 빼고 가져온다 (예: 홈의 일반 소식에서 편지 빼기)
+export async function listNews({ category, excludeCategory, limit = 30 } = {}) {
   let query = client()
     .from('news')
     .select(COLUMNS)
@@ -30,6 +31,7 @@ export async function listNews({ category, limit = 30 } = {}) {
     .limit(limit);
 
   if (category) query = query.eq('category', category);
+  if (excludeCategory) query = query.neq('category', excludeCategory);
 
   const { data, error } = await query;
   if (error) throw error;

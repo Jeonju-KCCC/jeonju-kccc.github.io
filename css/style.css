@@ -1911,3 +1911,145 @@ summary:focus-visible,
   font-size: 15px;
   min-height: 44px;
 }
+
+/* ───────── 책임간사 편지 ───────── */
+
+.t-letter {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.letter {
+  padding: 8px 0 52px;
+}
+
+.letter-card {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 22px;
+  border: 1px solid var(--gold-border);
+  border-radius: 18px;
+  background: #fffbeb;
+}
+
+.letter-photo {
+  flex: none;
+  width: 96px;
+  height: auto;
+  border-radius: 14px;
+  background: var(--white);
+}
+
+.letter-text {
+  min-width: 0;
+}
+
+.letter-text h3 {
+  margin: 10px 0 8px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.4;
+}
+
+.letter-text h3 a {
+  color: var(--ink);
+}
+
+.letter-text p {
+  margin: 0;
+  color: var(--ink-2);
+  line-height: 1.75;
+}
+
+.letter-read {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.letter-read:hover {
+  background: var(--gold-text);
+}
+
+/* 편지 상세: 보낸 사람 */
+.letter-byline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #fffbeb;
+  color: var(--gold-text);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.letter-byline img {
+  width: 48px;
+  height: auto;
+  border-radius: 10px;
+  background: var(--white);
+}
+
+/* 글 사이에 사진이 들어가는 본문 */
+.rich-body {
+  white-space: normal;
+}
+
+.rich-body p {
+  margin: 0 0 14px;
+  white-space: pre-line;
+}
+
+.rich-body h3 {
+  margin: 34px 0 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.detail-photo {
+  margin: 6px 0 18px;
+}
+
+.detail-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: var(--line-soft);
+}
+
+@media (max-width: 680px) {
+  .letter-card {
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .letter-photo {
+    width: 80px;
+  }
+
+  .letter-text h3 {
+    font-size: 19px;
+  }
+
+  .rich-body h3 {
+    font-size: 18px;
+  }
+}
