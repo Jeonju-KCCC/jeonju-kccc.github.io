@@ -11,5 +11,7 @@
 export const SUPABASE_URL = 'https://trnhacyuxesihbeelfli.supabase.co';
 export const SUPABASE_ANON_KEY = 'sb_publishable_VBJCCiFPtnTrNOx26gCM7g_-efdpIff';
 
-// Cloudflare Turnstile 사이트 키 — 5단계(나눔 게시판)에서 채운다.
-export const TURNSTILE_SITE_KEY = '';
+// Cloudflare Turnstile 사이트 키 — 나눔 게시판 글쓰기의 '사람 확인'에 쓴다.
+//   Cloudflare 대시보드 → Turnstile → 위젯 → Site Key (0x4AAAA… 로 시작)
+//   사이트 키는 공개용이라 GitHub에 올려도 괜찮다. ⚠️ Secret Key 는 절대 여기에 넣지 않는다(Supabase Secrets 에만).
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAGtmHCFq4teHOKxs';

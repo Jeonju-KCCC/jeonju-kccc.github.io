@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://challenges.cloudflare.com; style-src 'self' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#111827">
+  <!-- 카카오톡·문자로 링크를 보낼 때 나오는 미리보기 카드 -->
+  <meta name="description" content="나사렛 순장님들의 안부와 기도제목을 나누는 자리입니다. 한국대학생선교회 전주지구 전주CCC.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="전주CCC">
+  <meta property="og:title" content="나사렛 게시판 | 전주CCC">
+  <meta property="og:description" content="나사렛 순장님들의 안부와 기도제목을 나누는 자리입니다. 한국대학생선교회 전주지구 전주CCC.">
+  <meta property="og:url" content="https://jeonju-kccc.github.io/board.html">
+  <meta property="og:image" content="https://jeonju-kccc.github.io/images/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="전주CCC 복음센터 그림과 '캠퍼스와 회관의 소식' 글자">
+  <meta property="og:locale" content="ko_KR">
+  <title>나사렛 게시판 | 전주CCC</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
+  <script type="module" src="js/controllers/boardController.js"></script>
+</head>
+<body data-page="board">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+  <div id="site-topbar" class="topbar"></div>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main">
+    <div class="wrap page-head">
+      <p class="eyebrow">Nazareth Board</p>
+      <h1>나사렛 게시판</h1>
+      <p>순장님들의 안부와 기도제목을 나누는 자리입니다. 보내 주신 글은 관리자가 확인한 뒤 올라갑니다.</p>
+    </div>
+
+    <section class="board" aria-label="나사렛 게시판">
+      <div class="wrap">
+        <div class="board-bar">
+          <div class="board-tabs" role="tablist" aria-label="글 종류">
+            <button type="button" role="tab" id="tab-greeting" data-kind="greeting" aria-controls="board-list">안부</button>
+            <button type="button" role="tab" id="tab-prayer" data-kind="prayer" aria-controls="board-list">기도제목</button>
+          </div>
+          <button type="button" class="btn btn-gold" id="board-write-open">글쓰기</button>
+        </div>
+
+        <!-- 글쓰기 칸 (글쓰기 버튼을 누르면 열린다) -->
+        <div id="board-write" class="board-write" hidden></div>
+
+        <div id="board-list" role="tabpanel" class="board-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

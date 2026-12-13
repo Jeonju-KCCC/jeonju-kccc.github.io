@@ -236,7 +236,7 @@ export function showNotAdmin(userId) {
 
 // ───────── 소식 목록 ─────────
 
-export function showDashboard({ items, onNew, onEdit, onToggle, onDelete }) {
+export function showDashboard({ items, pendingCount = 0, onNew, onEdit, onToggle, onDelete, onPosts }) {
   const box = el('section', 'admin-panel');
 
   const head = el('div', 'admin-panel-head');
@@ -244,6 +244,13 @@ export function showDashboard({ items, onNew, onEdit, onToggle, onDelete }) {
   const newButton = button('+ 새 소식 쓰기', 'btn btn-gold');
   newButton.addEventListener('click', onNew);
   head.append(title, newButton);
+
+  // 게시판 승인 대기 글 수 (설계서: 관리자 화면 위쪽에 표시)
+  const postsButton = button(
+    pendingCount > 0 ? `게시판 글 승인 · 대기 ${pendingCount}개` : '게시판 글 관리',
+    pendingCount > 0 ? 'btn btn-dark admin-posts-link' : 'btn btn-ghost admin-posts-link',
+  );
+  postsButton.addEventListener('click', onPosts);
 
   const hidden = items.filter((item) => !item.published).length;
   const summary = el('p', 'admin-muted', `소식 ${items.length}개 · 비공개 ${hidden}개`);
@@ -273,7 +280,7 @@ export function showDashboard({ items, onNew, onEdit, onToggle, onDelete }) {
     list.append(li);
   }
 
-  box.append(head, summary, statusLine());
+  box.append(postsButton, head, summary, statusLine());
   if (items.length === 0) box.append(el('p', 'admin-muted', '아직 소식이 없습니다. "새 소식 쓰기"를 눌러 시작하세요.'));
   else box.append(list);
   root().replaceChildren(box);
@@ -422,4 +429,88 @@ export function showEditor({ item, photoUrl, onSave, onCancel }) {
   root().replaceChildren(box);
   window.scrollTo(0, 0);
   if (!item) title.focus();
+}
+
+// ───────── 나눔 게시판 글 승인 ─────────
+
+const POST_STATUS = {
+  pending: '승인 대기',
+  approved: '공개 중',
+  rejected: '거절함',
+};
+const POST_KIND = { greeting: '안부', prayer: '기도제목' };
+
+// status: 지금 보고 있는 칸. onApprove·onReject·onHide·onDelete(post)
+export function showPosts({ status, posts, onStatus, onApprove, onReject, onHide, onDelete, onBack }) {
+  const box = el('section', 'admin-panel');
+  const back = button('← 소식 관리로', 'admin-link');
+  back.addEventListener('click', onBack);
+
+  const tabs = el('div', 'admin-tabs');
+  tabs.setAttribute('role', 'group');
+  tabs.setAttribute('aria-label', '글 상태');
+  for (const [value, label] of Object.entries(POST_STATUS)) {
+    const tab = button(label, value === status ? 'btn btn-dark btn-sm' : 'btn btn-ghost btn-sm');
+    tab.setAttribute('aria-pressed', String(value === status));
+    tab.addEventListener('click', () => onStatus(value));
+    tabs.append(tab);
+  }
+
+  const guide = el(
+    'p',
+    'admin-caution',
+    '전화번호·주소·다른 사람의 실명이나 건강 정보, 선교 지역·이름이 들어간 글은 승인하지 말고 거절하거나 지워 주세요.',
+  );
+
+  box.append(back, el('h1', null, '게시판 글 관리'), tabs, guide, statusLine());
+
+  if (posts.length === 0) {
+    box.append(el('p', 'admin-muted', status === 'pending' ? '승인을 기다리는 글이 없습니다.' : '글이 없습니다.'));
+    root().replaceChildren(box);
+    return;
+  }
+
+  const list = el('ul', 'admin-list');
+  for (const post of posts) {
+    const li = el('li', 'admin-item');
+
+    const meta = el('div', 'admin-item-meta');
+    meta.append(el('span', `tag ${post.kind === 'prayer' ? 't-prayer' : 't-center'}`, POST_KIND[post.kind] ?? post.kind));
+    const date = el('time', null, formatDot(post.created_at));
+    date.dateTime = toIsoDate(post.created_at);
+    meta.append(date);
+    if (post.kind === 'prayer' && post.status === 'approved') meta.append(el('span', null, `기도 ${post.prayer_count}`));
+
+    const who = el('h2', null, post.intro ? `${post.nickname} · ${post.intro}` : post.nickname);
+    const body = el('p', 'admin-post-body', post.body);
+
+    const actions = el('div', 'admin-item-actions');
+    if (post.status !== 'approved') {
+      const approve = button('승인(공개)', 'btn btn-gold btn-sm');
+      approve.addEventListener('click', () => onApprove(post));
+      actions.append(approve);
+    }
+    if (post.status === 'pending') {
+      const reject = button('거절', 'btn btn-ghost btn-sm');
+      reject.addEventListener('click', () => onReject(post));
+      actions.append(reject);
+    }
+    if (post.status === 'approved') {
+      const hide = button('내리기', 'btn btn-ghost btn-sm');
+      hide.addEventListener('click', () => onHide(post));
+      actions.append(hide);
+    }
+    const remove = button('지우기', 'btn btn-ghost btn-sm admin-danger');
+    remove.addEventListener('click', () => onDelete(post));
+    actions.append(remove);
+
+    li.append(meta, who, body, actions);
+    list.append(li);
+  }
+  box.append(list);
+  root().replaceChildren(box);
+}
+
+export function confirmDeletePost(post) {
+  return window.confirm(`${post.nickname} 님의 글을 지울까요?\n되돌릴 수 없습니다.`);
 }

@@ -9,6 +9,7 @@
 import { isConfigured, authLink } from '../lib/supabase.js';
 import * as authModel from '../models/authModel.js';
 import * as newsModel from '../models/adminNewsModel.js';
+import * as postModel from '../models/adminPostModel.js';
 import * as view from '../views/adminView.js';
 import { shrinkPhoto } from '../utils/image.js';
 import { getYoutubeId } from '../utils/youtube.js';
@@ -152,9 +153,17 @@ async function verify(factorId, code) {
 // ───────── 소식 관리 ─────────
 
 async function showDashboard(notice) {
-  const items = await newsModel.listAllNews();
+  const [items, pendingCount] = await Promise.all([
+    newsModel.listAllNews(),
+    postModel.countPending().catch((error) => {
+      console.error(error);
+      return 0;
+    }),
+  ]);
   view.showDashboard({
     items,
+    pendingCount,
+    onPosts: () => openPosts('pending'),
     onNew: () => showEditor(null),
     onEdit: (item) => showEditor(item),
     onToggle: togglePublished,
@@ -237,6 +246,50 @@ async function saveNews(item, { fields, photos }) {
     await reloadDashboard(fields.published ? '저장했습니다. 홈페이지에 공개되었습니다.' : '비공개로 저장했습니다.');
   } catch (error) {
     await newsModel.removePhotos(uploaded); // 저장에 실패하면 방금 올린 사진도 치운다
+    fail(error);
+  }
+}
+
+// ───────── 나눔 게시판 글 승인 ─────────
+// 방문자가 보낸 글은 '승인 대기'로 들어온다. 승인한 글만 게시판에 공개된다.
+
+async function openPosts(status, notice) {
+  view.setBusy(true);
+  try {
+    const posts = await postModel.listByStatus(status);
+    view.showPosts({
+      status,
+      posts,
+      onStatus: (next) => openPosts(next),
+      onApprove: (post) => changePost(post, 'approved', '승인했습니다. 게시판에 공개되었습니다.', status),
+      onReject: (post) => changePost(post, 'rejected', '거절했습니다. 게시판에 나오지 않습니다.', status),
+      onHide: (post) => changePost(post, 'rejected', '게시판에서 내렸습니다.', status),
+      onDelete: (post) => removePost(post, status),
+      onBack: () => reloadDashboard(''),
+    });
+    if (notice) view.setStatus(notice, 'ok');
+  } catch (error) {
+    fail(error);
+  }
+}
+
+async function changePost(post, next, message, status) {
+  view.setBusy(true);
+  try {
+    await postModel.setStatus(post.id, next);
+    await openPosts(status, message);
+  } catch (error) {
+    fail(error);
+  }
+}
+
+async function removePost(post, status) {
+  if (!view.confirmDeletePost(post)) return;
+  view.setBusy(true);
+  try {
+    await postModel.deletePost(post.id);
+    await openPosts(status, '지웠습니다.');
+  } catch (error) {
     fail(error);
   }
 }

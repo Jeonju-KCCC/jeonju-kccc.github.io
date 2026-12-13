@@ -12,8 +12,8 @@ const NOTICE = {
 
 // 공지 띠 오른쪽 작은 링크 (컴퓨터 화면에서만 보인다)
 const MICRO_LINKS = [
-  { label: '나사렛 게시판', href: 'index.html#connect' },
-  { label: '기도 요청', href: 'index.html#connect' },
+  { label: '나사렛 게시판', href: 'board.html' },
+  { label: '기도 요청', href: 'board.html#write-prayer' },
   { label: '소식 모아보기', href: 'news.html' },
 ];
 
@@ -21,7 +21,7 @@ const MICRO_LINKS = [
 const MENU = [
   { page: 'campus', label: '캠퍼스 소식', href: 'campus.html' },
   { page: 'center', label: '회관 소식', href: 'center.html' },
-  { page: 'board', label: '나사렛 게시판', href: 'index.html#connect' }, // 5단계에서 board.html 로
+  { page: 'board', label: '나사렛 게시판', href: 'board.html' },
   { page: 'pray', label: '기도·후원', href: 'index.html#connect' },
 ];
 
@@ -31,7 +31,7 @@ const HEADER_CTA = { label: '소식 받는 방법', href: 'index.html#connect' }
 const FOOTER = {
   about: [
     '한국대학생선교회 전주지구 · 전주CCC복음센터',
-    '(주소 자리 표시) 전주시 완산구 ○○로 00, 0층',
+    '전주시 덕진구 덕진연못1길 9-5 전주CCC 복음센터',
   ],
   columns: [
     {
@@ -45,7 +45,7 @@ const FOOTER = {
     {
       title: '나사렛',
       links: [
-        { label: '자유게시판', href: 'index.html#connect' },
+        { label: '자유게시판', href: 'board.html' },
         { label: '순장 모임', href: 'news.html' },
         { label: '소식 받는 방법', href: 'index.html#connect' },
       ],
@@ -53,7 +53,7 @@ const FOOTER = {
     {
       title: '함께하기',
       links: [
-        { label: '기도 요청', href: 'index.html#connect' },
+        { label: '기도 요청', href: 'board.html#write-prayer' },
         { label: '후원 안내', href: 'index.html#connect' },
         { label: '오시는 길', href: 'index.html#connect' },
       ],
@@ -61,7 +61,7 @@ const FOOTER = {
   ],
   shareNotice:
     '이 홈페이지는 전주CCC 나사렛 순장님들을 위한 공간입니다. 사진과 글을 다른 곳에 옮기거나 공유하지 말아 주세요.',
-  copyright: `© ${new Date().getFullYear()} 전주CCC. 사이트는 준비 중입니다.`,
+  copyright: `© ${new Date().getFullYear()} 전주CCC. All rights reserved.`,
   legal: [
     { label: '개인정보처리방침', href: 'index.html#connect' }, // 6단계에서 privacy.html 로
     { label: '이용 안내', href: 'index.html#connect' },
