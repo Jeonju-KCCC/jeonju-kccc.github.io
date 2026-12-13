@@ -158,7 +158,12 @@ export function openWriteForm({ kind, ready, onSubmit, onClose }) {
   body.required = true;
   body.rows = 7;
 
-  const notice = el('p', 'board-notice', NOTICE);
+  const notice = el('p', 'board-notice', NOTICE + ' ');
+  const policy = el('a', null, '개인정보 처리방침 보기');
+  policy.href = 'privacy.html';
+  policy.target = '_blank';
+  policy.rel = 'noopener';
+  notice.append(policy);
   const human = el('div', 'board-human');
   const status = el('p', 'board-status');
   status.id = 'board-status';

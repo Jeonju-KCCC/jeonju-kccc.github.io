@@ -63,7 +63,7 @@ const FOOTER = {
     '이 홈페이지는 전주CCC 나사렛 순장님들을 위한 공간입니다. 사진과 글을 다른 곳에 옮기거나 공유하지 말아 주세요.',
   copyright: `© ${new Date().getFullYear()} 전주CCC. All rights reserved.`,
   legal: [
-    { label: '개인정보처리방침', href: 'index.html#connect' }, // 6단계에서 privacy.html 로
+    { label: '개인정보처리방침', href: 'privacy.html' },
     { label: '이용 안내', href: 'index.html#connect' },
   ],
 };
