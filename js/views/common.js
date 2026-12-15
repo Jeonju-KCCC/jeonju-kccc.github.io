@@ -28,6 +28,9 @@ const MENU = [
 const HEADER_CTA = { label: '소식 받는 방법', href: 'index.html#connect' };
 
 // ⑦ 푸터
+// 회관(전주CCC 복음센터) 위치를 카카오맵에서 연다
+const CENTER_MAP = 'https://map.kakao.com/link/search/%EC%A0%84%EC%A3%BC%EC%8B%9C%20%EB%8D%95%EC%A7%84%EA%B5%AC%20%EB%8D%95%EC%A7%84%EC%97%B0%EB%AA%BB1%EA%B8%B8%209-5';
+
 const FOOTER = {
   about: [
     '한국대학생선교회 전주지구 · 전주CCC복음센터',
@@ -55,7 +58,8 @@ const FOOTER = {
       links: [
         { label: '기도 요청', href: 'board.html#write-prayer' },
         { label: '후원 안내', href: 'index.html#support' },
-        { label: '오시는 길', href: 'index.html#connect' },
+        { label: '오시는 길', href: CENTER_MAP, external: true },
+        { label: '회관 주소', address: '전주시 덕진구 덕진연못1길 9-5 전주CCC 복음센터', href: CENTER_MAP, external: true },
       ],
     },
   ],
@@ -81,6 +85,12 @@ function link(label, href, className) {
   const a = el('a', className, label);
   a.href = href;
   return a;
+}
+
+// 바깥 사이트(지도 등)는 새 창으로, 원래 페이지에 손대지 못하게 연다
+function newTab(a) {
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
 }
 
 function brand() {
@@ -182,7 +192,17 @@ export function renderFooter() {
     const list = el('ul');
     for (const item of column.links) {
       const li = el('li');
-      li.append(link(item.label, item.href));
+      if (item.address) {
+        // 주소는 글자로 보여 주고, 누르면 지도가 열린다
+        li.className = 'footer-address';
+        const a = link(item.address, item.href);
+        li.append(el('span', 'footer-address-label', item.label), a);
+        if (item.external) newTab(a);
+      } else {
+        const a = link(item.label, item.href);
+        if (item.external) newTab(a);
+        li.append(a);
+      }
       list.append(li);
     }
     col.append(list);

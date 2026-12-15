@@ -2723,3 +2723,18 @@ summary:focus-visible,
   width: 20px;
   height: 20px;
 }
+
+/* 푸터 '함께하기'의 회관 주소 */
+.footer-address-label {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.footer-address a {
+  display: inline-block;
+  margin-top: 2px;
+  line-height: 1.6;
+}
