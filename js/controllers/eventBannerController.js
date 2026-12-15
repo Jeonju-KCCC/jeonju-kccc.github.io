@@ -5,7 +5,7 @@
 //   · 오늘 '오늘 하루 보지 않기'를 고른 경우 (이 기기의 브라우저에만 기억)
 //   · 카톡으로 받은 소식 링크(#news-번호)로 바로 들어온 경우
 
-import * as view from '../views/eventBannerView.js';
+import * as view from '../views/eventBannerView.js?v=202612151210';
 
 const END_AT = Date.parse('2026-12-25T00:00:00+09:00');
 const SKIP_KEY = 'jeonjuccc-event-skip';

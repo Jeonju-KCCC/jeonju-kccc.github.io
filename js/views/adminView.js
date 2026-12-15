@@ -3,8 +3,8 @@
 //
 // 화면 순서: 로그인 → (처음이면) 인증 앱 등록 / (다음부터) 6자리 숫자 입력 → 소식 관리
 
-import { CATEGORY } from './newsView.js';
-import { formatDot, toIsoDate } from '../utils/date.js';
+import { CATEGORY } from './newsView.js?v=202612151210';
+import { formatDot, toIsoDate } from '../utils/date.js?v=202612151210';
 
 export const MAX_PHOTOS = 10;
 

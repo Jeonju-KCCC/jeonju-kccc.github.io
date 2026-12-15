@@ -5,12 +5,12 @@
 //   board.html#greeting        안부 탭        board.html#prayer        기도제목 탭
 //   board.html#write-greeting  안부 글쓰기    board.html#write-prayer  기도제목 글쓰기
 
-import { isConfigured } from '../lib/supabase.js';
-import { TURNSTILE_SITE_KEY } from '../config.js';
-import { listPosts, pray, submitPost } from '../models/postModel.js';
-import { renderTopbar, renderHeader, renderFooter } from '../views/common.js';
-import * as view from '../views/boardView.js';
-import { mountTurnstile } from '../utils/turnstile.js';
+import { isConfigured } from '../lib/supabase.js?v=202612151210';
+import { TURNSTILE_SITE_KEY } from '../config.js?v=202612151210';
+import { listPosts, pray, submitPost } from '../models/postModel.js?v=202612151210';
+import { renderTopbar, renderHeader, renderFooter } from '../views/common.js?v=202612151210';
+import * as view from '../views/boardView.js?v=202612151210';
+import { mountTurnstile } from '../utils/turnstile.js?v=202612151210';
 
 const PRAYED_KEY = 'jeonjuccc-prayed';
 let currentKind = 'greeting';

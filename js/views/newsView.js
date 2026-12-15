@@ -3,9 +3,9 @@
 //
 // 소식을 누르면 주소가 #news-번호 로 바뀌고, 컨트롤러가 상세 화면을 연다.
 
-import { formatDot, formatShort, toIsoDate } from '../utils/date.js';
-import { getYoutubeId, getEmbedUrl } from '../utils/youtube.js';
-import { featuredArt, cardArt, arrowIcon } from './art.js';
+import { formatDot, formatShort, toIsoDate } from '../utils/date.js?v=202612151210';
+import { getYoutubeId, getEmbedUrl } from '../utils/youtube.js?v=202612151210';
+import { featuredArt, cardArt, arrowIcon } from './art.js?v=202612151210';
 
 export const CATEGORY = {
   campus: { label: '캠퍼스', english: 'Campus' },

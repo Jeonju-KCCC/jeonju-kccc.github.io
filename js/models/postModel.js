@@ -3,7 +3,7 @@
 // ⚠️ 브라우저는 posts 표에 직접 쓰지 못한다(RLS). 새 글은 반드시 글 접수 함수(submit-post)를 거쳐
 //    '승인 대기'로 저장되고, 관리자가 승인한 글만 목록에 나온다.
 
-import { supabase } from '../lib/supabase.js';
+import { supabase } from '../lib/supabase.js?v=202612151210';
 
 const COLUMNS = 'id, nickname, intro, kind, body, prayer_count, approved_at, created_at';
 

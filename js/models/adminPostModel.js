@@ -1,7 +1,7 @@
 // [Model · 창고] 관리자용 나눔 게시판 글 관리. 화면은 그리지 않는다.
 // 승인 대기 글을 읽고, 승인·거절·삭제한다. 관리자(2단계 인증)가 아니면 데이터베이스 RLS 가 거절한다.
 
-import { supabase } from '../lib/supabase.js';
+import { supabase } from '../lib/supabase.js?v=202612151210';
 
 const COLUMNS = 'id, nickname, intro, kind, body, status, prayer_count, created_at, approved_at';
 
