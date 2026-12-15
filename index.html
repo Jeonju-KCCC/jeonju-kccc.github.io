@@ -24,6 +24,7 @@
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
   <script type="module" src="js/controllers/newsController.js"></script>
   <script type="module" src="js/controllers/supportController.js"></script>
+  <script type="module" src="js/controllers/eventBannerController.js"></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -139,6 +140,48 @@
       </div>
     </section>
   </main>
+
+  <!-- 들어올 때 뜨는 안내 배너: 2026 예수님 생일 카페 (12월 24일까지) -->
+  <dialog class="event-banner" id="event-banner" aria-labelledby="event-title">
+    <div class="event-inner">
+      <button class="event-x" type="button" id="event-x" aria-label="배너 닫기">✕</button>
+      <img class="event-poster" src="images/yesaengka-2026.jpg" width="900" height="1269"
+           alt="2026 예수님 생일 카페 포스터. 서울 성수동 12월 18일~25일, 부산 로베오네 12월 19일~25일, 전주 커피디딤 12월 20일~24일">
+
+      <div class="event-body">
+        <p class="event-chip">올해는 전주에서도 열려요</p>
+        <h2 id="event-title">2026 예수님 생일 카페</h2>
+        <p class="event-when">12월 20일(일) ~ 24일(목) · 커피디딤</p>
+        <p class="event-desc">성탄절을 맞아 크리스마스의 참된 의미를 나누는 문화 전도 카페입니다. 한번 들르셔서 반가운 얼굴들도 만나 주세요.</p>
+
+        <div class="event-block">
+          <h3>찾아오시는 길</h3>
+          <p class="event-place">커피디딤 (1·2·3층)</p>
+          <p class="event-address" id="event-address">전북특별자치도 전주시 덕진구 권삼득로 299</p>
+          <div class="event-maps">
+            <a class="btn btn-ghost btn-sm" href="https://map.kakao.com/link/search/%EC%A0%84%EC%A3%BC%EC%8B%9C%20%EB%8D%95%EC%A7%84%EA%B5%AC%20%EA%B6%8C%EC%82%BC%EB%93%9D%EB%A1%9C%20299" target="_blank" rel="noopener noreferrer">카카오맵</a>
+            <a class="btn btn-ghost btn-sm" href="https://map.naver.com/p/search/%EC%A0%84%EC%A3%BC%EC%8B%9C%20%EB%8D%95%EC%A7%84%EA%B5%AC%20%EA%B6%8C%EC%82%BC%EB%93%9D%EB%A1%9C%20299" target="_blank" rel="noopener noreferrer">네이버 지도</a>
+          </div>
+        </div>
+
+        <div class="event-block">
+          <h3>후원 계좌</h3>
+          <p class="event-desc">수익을 내는 찻집이 아니라 섬기는 사역이라 약 200만 원의 재정이 필요합니다. 기도와 재정으로 함께해 주세요.</p>
+          <p class="event-account"><span>우리은행</span> <b>26712008818602</b></p>
+          <p class="event-holder">예금주 · 전주선교</p>
+          <button class="btn btn-ghost btn-sm event-copy" type="button" id="event-copy" data-account="26712008818602">계좌번호 복사</button>
+          <p class="event-status" id="event-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <a class="btn btn-dark event-letter" id="event-letter" href="#letter">책임간사 편지 읽기 →</a>
+
+        <div class="event-foot">
+          <label class="event-skip"><input type="checkbox" id="event-skip"> 오늘 하루 보지 않기</label>
+          <button class="btn btn-ghost btn-sm" type="button" id="event-close">닫기</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <footer id="site-footer" class="site-footer"></footer>
 </body>
