@@ -1,7 +1,7 @@
 // Supabase 연결을 딱 하나만 만들어 모든 Model이 함께 쓴다.
 // supabase-js 라이브러리는 각 HTML의 <script>(버전 고정 + integrity)로 먼저 불러와 window.supabase 에 있다.
 
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config.js?v=202612151210';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../config.js?v=202612151214';
 
 // 실수로 비밀 열쇠(service_role, sb_secret_)를 넣었는지 검사한다.
 function isSecretKey(key) {

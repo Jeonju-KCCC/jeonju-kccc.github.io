@@ -3,7 +3,7 @@
 // 이 함수들은 관리자로 로그인(2단계 인증까지)했을 때만 성공한다.
 // 막는 쪽은 데이터베이스 RLS 이고, 이 파일은 요청만 보낸다.
 
-import { supabase } from '../lib/supabase.js?v=202612151210';
+import { supabase } from '../lib/supabase.js?v=202612151214';
 
 const PHOTO_BUCKET = 'news-photos';
 const COLUMNS = 'id, category, title, body, photos, video_url, event_date, published, created_at';

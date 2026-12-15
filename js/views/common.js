@@ -1,7 +1,7 @@
 // [View · 홀] 모든 화면에 공통으로 들어가는 공지 띠, 머리말(메뉴), 푸터.
 // 공지·메뉴·푸터 글을 바꾸고 싶으면 아래 설정(NOTICE, MENU, FOOTER)만 고치면 된다.
 
-import { brandMarkIcon } from './art.js?v=202612151210';
+import { brandMarkIcon } from './art.js?v=202612151214';
 
 // ① 상단 공지 띠 — link 가 null 이면 링크를 보여 주지 않는다.
 const NOTICE = {
@@ -101,7 +101,7 @@ function brand() {
   mark.setAttribute('aria-hidden', 'true');
   mark.append(brandMarkIcon());
   const text = el('span', 'brand-text');
-  text.append(el('strong', null, '전주CCC'), el('span', null, 'JEONJU CAMPUS CRUSADE'));
+  text.append(el('strong', null, '전주CCC'), el('span', null, 'JEONJU CAMPUS CRUSADE FOR CHRIST'));
   a.append(mark, text);
   return a;
 }

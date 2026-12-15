@@ -1,6 +1,6 @@
 // [Model · 창고] 소식 데이터를 Supabase에서 가져온다. 화면은 그리지 않는다.
 
-import { supabase } from '../lib/supabase.js?v=202612151210';
+import { supabase } from '../lib/supabase.js?v=202612151214';
 
 const PHOTO_BUCKET = 'news-photos';
 const COLUMNS = 'id, category, title, body, photos, video_url, event_date, created_at';

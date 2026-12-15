@@ -1,7 +1,7 @@
 // [View · 홀] 나눔 게시판 화면을 그린다. Supabase를 직접 부르지 않는다.
 // 보안: 방문자가 쓴 글은 모두 textContent 로만 넣는다. innerHTML 금지.
 
-import { formatDot, toIsoDate } from '../utils/date.js?v=202612151210';
+import { formatDot, toIsoDate } from '../utils/date.js?v=202612151214';
 
 export const KIND = {
   greeting: { label: '안부', write: '안부 남기기', empty: '아직 올라온 안부가 없습니다. 첫 안부를 남겨 주세요.' },
