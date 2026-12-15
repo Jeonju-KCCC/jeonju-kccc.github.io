@@ -1,7 +1,7 @@
 // [View · 홀] 모든 화면에 공통으로 들어가는 공지 띠, 머리말(메뉴), 푸터.
 // 공지·메뉴·푸터 글을 바꾸고 싶으면 아래 설정(NOTICE, MENU, FOOTER)만 고치면 된다.
 
-import { brandMarkIcon } from './art.js?v=202612151214';
+import { brandMarkIcon } from './art.js?v=202612160837';
 
 // ① 상단 공지 띠 — link 가 null 이면 링크를 보여 주지 않는다.
 const NOTICE = {
@@ -33,8 +33,7 @@ const CENTER_MAP = 'https://map.kakao.com/link/search/%EC%A0%84%EC%A3%BC%EC%8B%9
 
 const FOOTER = {
   about: [
-    '한국대학생선교회 전주지구 · 전주CCC복음센터',
-    '전주시 덕진구 덕진연못1길 9-5 전주CCC 복음센터',
+    '한국대학생선교회 전주지구',
   ],
   columns: [
     {

@@ -3,7 +3,7 @@
 // 관리자 권한은 이 파일이 아니라 데이터베이스(RLS)가 정한다.
 // 관리자 명단(admins)에 있고, 2단계 인증(aal2)까지 마친 로그인만 소식을 쓰고 지울 수 있다.
 
-import { supabase } from '../lib/supabase.js?v=202612151214';
+import { supabase } from '../lib/supabase.js?v=202612160837';
 
 function auth() {
   if (!supabase) throw new Error('NOT_CONFIGURED');

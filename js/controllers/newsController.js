@@ -7,10 +7,10 @@
 //   center : 회관 소식 전체
 //   news   : 모든 소식
 
-import { isConfigured } from '../lib/supabase.js?v=202612151214';
-import { listNews, getNews } from '../models/newsModel.js?v=202612151214';
-import { renderTopbar, renderHeader, renderFooter } from '../views/common.js?v=202612151214';
-import * as newsView from '../views/newsView.js?v=202612151214';
+import { isConfigured } from '../lib/supabase.js?v=202612160837';
+import { listNews, getNews } from '../models/newsModel.js?v=202612160837';
+import { renderTopbar, renderHeader, renderFooter } from '../views/common.js?v=202612160837';
+import * as newsView from '../views/newsView.js?v=202612160837';
 
 const page = document.body.dataset.page;
 const HASH_PREFIX = '#news-';

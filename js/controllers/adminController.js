@@ -6,13 +6,13 @@
 // ⚠️ 여기서 화면을 숨기는 것은 편의일 뿐이다. 진짜 잠금은 데이터베이스 RLS 가 한다.
 //    관리자 명단에 없거나 2단계 인증을 안 했으면 소식을 쓰려 해도 데이터베이스가 거절한다.
 
-import { isConfigured, authLink } from '../lib/supabase.js?v=202612151214';
-import * as authModel from '../models/authModel.js?v=202612151214';
-import * as newsModel from '../models/adminNewsModel.js?v=202612151214';
-import * as postModel from '../models/adminPostModel.js?v=202612151214';
-import * as view from '../views/adminView.js?v=202612151214';
-import { shrinkPhoto } from '../utils/image.js?v=202612151214';
-import { getYoutubeId } from '../utils/youtube.js?v=202612151214';
+import { isConfigured, authLink } from '../lib/supabase.js?v=202612160837';
+import * as authModel from '../models/authModel.js?v=202612160837';
+import * as newsModel from '../models/adminNewsModel.js?v=202612160837';
+import * as postModel from '../models/adminPostModel.js?v=202612160837';
+import * as view from '../views/adminView.js?v=202612160837';
+import { shrinkPhoto } from '../utils/image.js?v=202612160837';
+import { getYoutubeId } from '../utils/youtube.js?v=202612160837';
 
 const IDLE_LIMIT_MS = 30 * 60 * 1000; // 30분 동안 아무것도 안 하면 자동 로그아웃
 const MIN_PASSWORD = 10;
