@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" crossorigin="anonymous"></script>
   <script type="module" src="js/controllers/newsController.js"></script>
+  <script type="module" src="js/controllers/supportController.js"></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -113,6 +114,26 @@
               <a class="btn btn-gold" href="news.html">소식 모아보기</a>
             </div>
             <p class="fine">이 홈페이지는 회원가입 없이 볼 수 있으며, 이름이나 연락처를 따로 받지 않습니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑦ 후원 안내 -->
+    <section class="support" id="support" aria-labelledby="support-title">
+      <div class="wrap">
+        <div class="support-card">
+          <div class="support-copy">
+            <p class="eyebrow">Support</p>
+            <h2 id="support-title">후원 안내</h2>
+            <p>전주CCC의 캠퍼스 사역과 예수님 생일 카페 같은 문화 전도 사역에 기도와 재정으로 함께해 주세요.</p>
+          </div>
+          <div class="account" aria-label="후원 계좌">
+            <p class="account-bank">우리은행</p>
+            <p class="account-number" id="support-account">26712008818602</p>
+            <p class="account-holder">예금주 · 전주선교</p>
+            <button class="btn btn-dark account-copy" type="button" id="support-copy" data-account="26712008818602">계좌번호 복사</button>
+            <p class="account-status" id="support-status" role="status" aria-live="polite"></p>
           </div>
         </div>
       </div>

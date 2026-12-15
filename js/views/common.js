@@ -22,7 +22,7 @@ const MENU = [
   { page: 'campus', label: '캠퍼스 소식', href: 'campus.html' },
   { page: 'center', label: '회관 소식', href: 'center.html' },
   { page: 'board', label: '나사렛 게시판', href: 'board.html' },
-  { page: 'pray', label: '기도·후원', href: 'index.html#connect' },
+  { page: 'pray', label: '기도·후원', href: 'index.html#support' },
 ];
 
 const HEADER_CTA = { label: '소식 받는 방법', href: 'index.html#connect' };
@@ -54,7 +54,7 @@ const FOOTER = {
       title: '함께하기',
       links: [
         { label: '기도 요청', href: 'board.html#write-prayer' },
-        { label: '후원 안내', href: 'index.html#connect' },
+        { label: '후원 안내', href: 'index.html#support' },
         { label: '오시는 길', href: 'index.html#connect' },
       ],
     },

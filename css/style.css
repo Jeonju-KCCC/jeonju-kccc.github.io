@@ -2455,3 +2455,92 @@ summary:focus-visible,
   color: var(--ink);
 }
 .board-notice a { color: inherit; font-weight: 700; text-decoration: underline; }
+
+/* ───────── ⑦ 후원 안내 ───────── */
+.support {
+  padding: 0 0 72px;
+}
+
+.support-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 32px;
+  align-items: center;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 26px;
+  padding: 44px;
+}
+
+.support-copy .eyebrow {
+  color: var(--gold);
+}
+
+.support-copy h2 {
+  margin-top: 12px;
+  font-size: clamp(23px, 2.8vw, 31px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.support-copy p {
+  margin-top: 14px;
+  color: #d1d5db;
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.account {
+  background: #fff;
+  color: var(--ink);
+  border-radius: var(--radius-l);
+  padding: 24px;
+}
+
+.account-bank {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold-text);
+}
+
+.account-number {
+  margin-top: 6px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  user-select: all;
+  word-break: break-all;
+}
+
+.account-holder {
+  margin-top: 4px;
+  font-size: 17px;
+  color: var(--ink-2);
+}
+
+.account-copy {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 16px;
+}
+
+.account-status {
+  min-height: 1.5em;
+  margin-top: 8px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 760px) {
+  .support {
+    padding-bottom: 48px;
+  }
+
+  .support-card {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 28px 22px;
+    border-radius: 22px;
+  }
+}
